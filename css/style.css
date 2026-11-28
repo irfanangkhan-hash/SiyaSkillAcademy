@@ -1520,3 +1520,22 @@ button {
     }
 }
 
+.brand-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.brand-logo-img {
+    width: 190px;
+    height: 75px;
+    object-fit: contain;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .brand-logo-img {
+        width: 145px;
+        height: 60px;
+    }
+}
