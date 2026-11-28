@@ -230,102 +230,73 @@
         }
 
 
-        // --------------------------------------------------
-        // 8. SIYA SKILL ACADEMY - 10 SLIDE AUTO SLIDER
-        // --------------------------------------------------
+document.addEventListener("DOMContentLoaded", function () {
 
-        function initializeSiyaSlider() {
+    const slides = document.querySelectorAll(".siya-slider .siya-slide");
+    const dotsContainer = document.getElementById("siyaDots");
 
-            const slides = document.querySelectorAll(".siya-slide");
-            const dotsContainer = document.getElementById("siyaDots");
-
-            if (!slides.length) {
-                console.error("SIYA Slider: No .siya-slide elements found.");
-                return;
-            }
-
-            let currentSlide = 0;
-            let autoSlideTimer = null;
-
-            function showSlide(index) {
-
-                currentSlide = (index + slides.length) % slides.length;
-
-                slides.forEach(function (slide, i) {
-                    slide.classList.toggle("active", i === currentSlide);
-                });
-
-                if (dotsContainer) {
-
-                    dotsContainer.querySelectorAll(".siya-dot").forEach(
-                        function (dot, i) {
-                            dot.classList.toggle("active", i === currentSlide);
-                        }
-                    );
-
-                }
-
-            }
-
-            function startAutoSlide() {
-
-                clearInterval(autoSlideTimer);
-
-                autoSlideTimer = setInterval(function () {
-                    showSlide(currentSlide + 1);
-                }, 4000);
-
-            }
-
-            window.moveSiyaSlide = function (direction) {
-
-                showSlide(currentSlide + direction);
-                startAutoSlide();
-
-            };
-
-            if (dotsContainer) {
-
-                dotsContainer.innerHTML = "";
-
-                slides.forEach(function (slide, index) {
-
-                    const dot = document.createElement("button");
-
-                    dot.type = "button";
-                    dot.className = "siya-dot";
-                    dot.setAttribute("aria-label", "Go to slide " + (index + 1));
-
-                    dot.addEventListener("click", function () {
-                        showSlide(index);
-                        startAutoSlide();
-                    });
-
-                    dotsContainer.appendChild(dot);
-
-                });
-
-            }
-
-            showSlide(0);
-            startAutoSlide();
-
-            console.log("SIYA Academy automatic slider is running.");
-
-        }
-
-        initializeSiyaSlider();
-
-        console.log("SIYA Skill Academy website loaded successfully!");
-
+    if (!slides.length || !dotsContainer) {
+        console.error("SIYA Slider: Slides or dots container not found.");
+        return;
     }
 
+    let currentSlide = 0;
+    let autoSlide;
 
-    // Run after HTML is ready
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initializeWebsite);
-    } else {
-        initializeWebsite();
+    // Create navigation dots
+    dotsContainer.innerHTML = "";
+
+    slides.forEach((slide, index) => {
+        const dot = document.createElement("button");
+
+        dot.type = "button";
+        dot.className = "siya-dot";
+        dot.setAttribute("aria-label", "Go to slide " + (index + 1));
+
+        dot.addEventListener("click", function () {
+            showSlide(index);
+            restartAutoSlide();
+        });
+
+        dotsContainer.appendChild(dot);
+    });
+
+    const dots = dotsContainer.querySelectorAll(".siya-dot");
+
+    function showSlide(index) {
+
+        currentSlide = (index + slides.length) % slides.length;
+
+        slides.forEach((slide, i) => {
+            slide.classList.toggle("active", i === currentSlide);
+        });
+
+        dots.forEach((dot, i) => {
+            dot.classList.toggle("active", i === currentSlide);
+        });
     }
 
-})();
+    // Previous and Next buttons
+    window.moveSiyaSlide = function (direction) {
+        showSlide(currentSlide + direction);
+        restartAutoSlide();
+    };
+
+    // Automatic sliding every 4 seconds
+    function startAutoSlide() {
+        autoSlide = setInterval(function () {
+            showSlide(currentSlide + 1);
+        }, 4000);
+    }
+
+    function restartAutoSlide() {
+        clearInterval(autoSlide);
+        startAutoSlide();
+    }
+
+    // Start slider
+    showSlide(0);
+    startAutoSlide();
+
+    console.log("SIYA Academy Slider Started Successfully!");
+});
