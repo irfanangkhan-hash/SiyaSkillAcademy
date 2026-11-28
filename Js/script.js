@@ -361,3 +361,83 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const slides = document.querySelectorAll(".siya-slide");
+    const dotsContainer = document.getElementById("siyaDots");
+
+    if (!slides.length) {
+        console.error("SIYA Slides not found!");
+        return;
+    }
+
+    let currentSlide = 0;
+    let autoSlide;
+
+    // Create navigation dots
+    if (dotsContainer) {
+        dotsContainer.innerHTML = "";
+
+        slides.forEach((slide, index) => {
+            const dot = document.createElement("button");
+
+            dot.className = "siya-dot";
+            dot.type = "button";
+            dot.setAttribute("aria-label", "Slide " + (index + 1));
+
+            dot.addEventListener("click", function () {
+                showSlide(index);
+                restartAutoSlide();
+            });
+
+            dotsContainer.appendChild(dot);
+        });
+    }
+
+    // Show selected slide
+    function showSlide(index) {
+
+        currentSlide = (index + slides.length) % slides.length;
+
+        slides.forEach((slide, i) => {
+            slide.classList.toggle("active", i === currentSlide);
+        });
+
+        if (dotsContainer) {
+            const dots = dotsContainer.querySelectorAll(".siya-dot");
+
+            dots.forEach((dot, i) => {
+                dot.classList.toggle("active", i === currentSlide);
+            });
+        }
+    }
+
+    // Next and Previous buttons
+    window.moveSiyaSlide = function (direction) {
+        showSlide(currentSlide + direction);
+        restartAutoSlide();
+    };
+
+    // Automatic sliding every 4 seconds
+    function startAutoSlide() {
+        clearInterval(autoSlide);
+
+        autoSlide = setInterval(function () {
+            showSlide(currentSlide + 1);
+        }, 4000);
+    }
+
+    // Restart timer after manual click
+    function restartAutoSlide() {
+        startAutoSlide();
+    }
+
+    // Start slider
+    showSlide(0);
+    startAutoSlide();
+
+    console.log("SIYA Academy Slider Started Successfully!");
+
+});
+
