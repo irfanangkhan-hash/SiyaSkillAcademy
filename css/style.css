@@ -1824,3 +1824,10 @@ button {
         transition: none;
     }
 }
+.siya-slider .siya-slide {
+    display: none;
+}
+
+.siya-slider .siya-slide.active {
+    display: grid !important;
+}
