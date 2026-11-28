@@ -1746,3 +1746,11 @@ button {
   .siya-arrow.prev { left: 5px; }
   .siya-arrow.next { right: 5px; }
 }
+
+.siya-slide {
+    display: none;
+}
+
+.siya-slide.active {
+    display: grid !important;
+}
