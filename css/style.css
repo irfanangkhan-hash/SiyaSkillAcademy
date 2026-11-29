@@ -1647,3 +1647,22 @@ textarea:focus-visible {
     transition-duration: .01ms !important;
   }
 }
+
+.siya-slide {
+    display: none;
+}
+
+.siya-slide.active {
+    display: flex;
+}
+
+.siya-arrow {
+    cursor: pointer;
+    z-index: 10;
+    pointer-events: auto;
+}
+
+.siya-dot {
+    cursor: pointer;
+}
+
