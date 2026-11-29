@@ -1,4 +1,6 @@
 /* =====================================================
+
+/* =====================================================
    SIYA SKILL ACADEMY — FINAL WEBSITE JAVASCRIPT
    By Gejwaal Group
    Mobile Menu + 10 Slide Slider + WhatsApp Forms
@@ -58,163 +60,34 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
         document.addEventListener("keydown", function (event) {
-            if (event.key === "Escape") {
-                closeMenu();
-            }
+            if (event.key === "Escape") closeMenu();
         });
 
         window.addEventListener("resize", function () {
-            if (window.innerWidth > 768) {
-                closeMenu();
-            }
+            if (window.innerWidth > 768) closeMenu();
         });
     }
 
 
     /* ==============================================
-       2. SIYA 10 SLIDE PREMIUM SLIDER
+       2. SIYA ACADEMY SLIDER
+       Manual + Automatic + Swipe + Dots
     ============================================== */
 
-    const slider = document.getElementById("siyaSlider");
+    const slider = document.querySelector(".siya-slider");
+    const slides = document.querySelectorAll(".siya-slide");
     const dotsContainer = document.getElementById("siyaDots");
 
-    if (slider) {
+    let currentSlide = 0;
+    let autoSlide = null;
+    let touchStartX = 0;
+    let touchEndX = 0;
 
-        const slides = Array.from(
-            slider.querySelectorAll(".siya-slide")
-        );
+    const slideInterval = 4000;
 
-        const previousButton = slider.querySelector(".siya-arrow.prev");
-        const nextButton = slider.querySelector(".siya-arrow.next");
+    if (slider && slides.length > 0) {
 
-        let currentSlide = slides.findIndex(function (slide) {
-            return slide.classList.contains("active");
-        });
-
-        if (currentSlide < 0) {
-            currentSlide = 0;
-        }
-
-        let sliderTimer = null;
-        let isPaused = false;
-        let touchStartX = 0;
-        let touchEndX = 0;
-
-        const autoDelay = 4000;
-
-        const reducedMotion = window.matchMedia &&
-            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-
-        /* SHOW SELECTED SLIDE */
-
-        function showSlide(index) {
-
-            if (!slides.length) return;
-
-            currentSlide = (index + slides.length) % slides.length;
-
-            slides.forEach(function (slide, i) {
-
-                const isActive = i === currentSlide;
-
-                slide.classList.toggle("active", isActive);
-                slide.setAttribute("aria-hidden", String(!isActive));
-            });
-
-            /* UPDATE DOTS */
-
-            if (dotsContainer) {
-
-                const dots = dotsContainer.querySelectorAll("button");
-
-                dots.forEach(function (dot, i) {
-
-                    const isActive = i === currentSlide;
-
-                    dot.classList.toggle("active", isActive);
-
-                    if (isActive) {
-                        dot.setAttribute("aria-current", "true");
-                    } else {
-                        dot.removeAttribute("aria-current");
-                    }
-                });
-            }
-        }
-
-
-        /* STOP AUTOMATIC SLIDER */
-
-        function stopAutoSlide() {
-
-            if (sliderTimer !== null) {
-                clearInterval(sliderTimer);
-                sliderTimer = null;
-            }
-        }
-
-
-        /* START AUTOMATIC SLIDER */
-
-        function startAutoSlide() {
-
-            stopAutoSlide();
-
-            if (
-                document.hidden ||
-                isPaused ||
-                reducedMotion ||
-                slides.length < 2
-            ) {
-                return;
-            }
-
-            sliderTimer = setInterval(function () {
-                showSlide(currentSlide + 1);
-            }, autoDelay);
-        }
-
-
-        /* MANUAL SLIDE CHANGE */
-
-        function moveSiyaSlide(direction) {
-
-            const step = Number(direction);
-
-            if (!Number.isFinite(step) || !slides.length) {
-                return;
-            }
-
-            showSlide(currentSlide + step);
-            startAutoSlide();
-        }
-
-        /* Keep compatibility with inline HTML onclick if ever used */
-
-        window.moveSiyaSlide = moveSiyaSlide;
-
-
-        /* PREVIOUS BUTTON */
-
-        if (previousButton) {
-            previousButton.addEventListener("click", function () {
-                moveSiyaSlide(-1);
-            });
-        }
-
-
-        /* NEXT BUTTON */
-
-        if (nextButton) {
-            nextButton.addEventListener("click", function () {
-                moveSiyaSlide(1);
-            });
-        }
-
-
-        /* CREATE SLIDER DOTS */
-
+        // Create navigation dots
         if (dotsContainer) {
 
             dotsContainer.innerHTML = "";
@@ -225,7 +98,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 dot.type = "button";
                 dot.className = "siya-dot";
-
                 dot.setAttribute(
                     "aria-label",
                     "Go to slide " + (index + 1)
@@ -233,46 +105,76 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 dot.addEventListener("click", function () {
                     showSlide(index);
-                    startAutoSlide();
+                    restartAutoSlide();
                 });
 
                 dotsContainer.appendChild(dot);
             });
         }
 
+        // Display slide
+        function showSlide(index) {
 
-        /* PAUSE WHEN MOUSE IS OVER SLIDER */
+            currentSlide = (index + slides.length) % slides.length;
 
-        slider.addEventListener("mouseenter", function () {
-            isPaused = true;
+            slides.forEach(function (slide, i) {
+
+                slide.classList.toggle("active", i === currentSlide);
+
+                slide.style.display =
+                    i === currentSlide ? "flex" : "none";
+            });
+
+            // Update dots
+            if (dotsContainer) {
+
+                const dots =
+                    dotsContainer.querySelectorAll(".siya-dot");
+
+                dots.forEach(function (dot, i) {
+                    dot.classList.toggle("active", i === currentSlide);
+                });
+            }
+        }
+
+        // Manual previous / next buttons
+        window.moveSiyaSlide = function (direction) {
+
+            showSlide(currentSlide + direction);
+            restartAutoSlide();
+        };
+
+        // Stop automatic slider
+        function stopAutoSlide() {
+
+            if (autoSlide !== null) {
+                clearInterval(autoSlide);
+                autoSlide = null;
+            }
+        }
+
+        // Start automatic slider
+        function startAutoSlide() {
+
             stopAutoSlide();
-        });
 
-        slider.addEventListener("mouseleave", function () {
-            isPaused = false;
+            if (document.hidden) return;
+
+            autoSlide = setInterval(function () {
+                showSlide(currentSlide + 1);
+            }, slideInterval);
+        }
+
+        // Restart timer after manual action
+        function restartAutoSlide() {
             startAutoSlide();
-        });
+        }
 
+        // Pause on mouse hover
+        slider.addEventListener("mouseenter", stopAutoSlide);
+        slider.addEventListener("mouseleave", startAutoSlide);
 
-        /* PAUSE WHEN SLIDER HAS KEYBOARD FOCUS */
-
-        slider.addEventListener("focusin", function () {
-            isPaused = true;
-            stopAutoSlide();
-        });
-
-        slider.addEventListener("focusout", function () {
-            setTimeout(function () {
-                if (!slider.contains(document.activeElement)) {
-                    isPaused = false;
-                    startAutoSlide();
-                }
-            }, 0);
-        });
-
-
-        /* MOBILE SWIPE SUPPORT */
-
+        // Mobile swipe support
         slider.addEventListener("touchstart", function (event) {
 
             if (!event.changedTouches.length) return;
@@ -280,7 +182,6 @@ document.addEventListener("DOMContentLoaded", function () {
             touchStartX = event.changedTouches[0].clientX;
 
         }, { passive: true });
-
 
         slider.addEventListener("touchend", function (event) {
 
@@ -292,16 +193,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (Math.abs(difference) > 50) {
 
-                moveSiyaSlide(
+                window.moveSiyaSlide(
                     difference > 0 ? 1 : -1
                 );
             }
 
         }, { passive: true });
 
-
-        /* PAUSE WHEN BROWSER TAB IS HIDDEN */
-
+        // Pause when browser tab is hidden
         document.addEventListener("visibilitychange", function () {
 
             if (document.hidden) {
@@ -311,11 +210,20 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
 
-
-        /* INITIALIZE SLIDER */
-
-        showSlide(currentSlide);
+        // Initialize slider
+        showSlide(0);
         startAutoSlide();
+
+        console.log(
+            "SIYA Slider initialized successfully:",
+            slides.length,
+            "slides"
+        );
+
+    } else {
+        console.error(
+            "SIYA Slider Error: .siya-slider or .siya-slide not found."
+        );
     }
 
 
@@ -333,12 +241,7 @@ document.addEventListener("DOMContentLoaded", function () {
             "?text=" +
             encodeURIComponent(message);
 
-        const newWindow = window.open(
-            whatsappURL,
-            "_blank"
-        );
-
-        /* Fallback if browser blocks the new window */
+        const newWindow = window.open(whatsappURL, "_blank");
 
         if (!newWindow) {
             window.location.href = whatsappURL;
@@ -358,9 +261,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             event.preventDefault();
 
-            if (!teacherForm.reportValidity()) {
-                return;
-            }
+            if (!teacherForm.reportValidity()) return;
 
             const data = new FormData(teacherForm);
 
@@ -393,9 +294,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             event.preventDefault();
 
-            if (!studentForm.reportValidity()) {
-                return;
-            }
+            if (!studentForm.reportValidity()) return;
 
             const data = new FormData(studentForm);
 
@@ -428,15 +327,17 @@ document.addEventListener("DOMContentLoaded", function () {
        7. SMOOTH INTERNAL NAVIGATION
     ============================================== */
 
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
     document.querySelectorAll('a[href^="#"]').forEach(function (link) {
 
         link.addEventListener("click", function (event) {
 
             const targetId = link.getAttribute("href");
 
-            if (!targetId || targetId === "#") {
-                return;
-            }
+            if (!targetId || targetId === "#") return;
 
             const target = document.querySelector(targetId);
 
