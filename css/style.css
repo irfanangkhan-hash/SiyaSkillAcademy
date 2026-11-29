@@ -1666,3 +1666,368 @@ textarea:focus-visible {
     cursor: pointer;
 }
 
+/* =================================================
+   SIYA SKILL ACADEMY - PREMIUM 10 SLIDE HERO SLIDER
+================================================= */
+
+.hero-slider {
+    position: relative;
+    width: 100%;
+    height: min(780px, calc(100vh - 100px));
+    min-height: 580px;
+    overflow: hidden;
+    isolation: isolate;
+    background: #07182f;
+}
+
+/* Individual slides */
+
+.hero-slider .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 0;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.hero-slider .slide.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+}
+
+/* Background image */
+
+.hero-slider .slide > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+    transform: scale(1.04);
+    transition: transform 5s ease;
+}
+
+.hero-slider .slide.active > img {
+    transform: scale(1);
+}
+
+/* Dark image overlay */
+
+.hero-slider .overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        90deg,
+        rgba(5, 19, 42, 0.96) 0%,
+        rgba(5, 19, 42, 0.82) 45%,
+        rgba(5, 19, 42, 0.35) 100%
+    );
+}
+
+/* Text content */
+
+.hero-slider .hero-content {
+    position: relative;
+    z-index: 2;
+    width: min(760px, 85%);
+    margin-left: max(7%, calc((100% - 1200px) / 2));
+    padding: 70px 0 110px;
+    color: #fff;
+}
+
+.hero-slider .hero-tag {
+    display: inline-block;
+    margin-bottom: 22px;
+    color: #f4ca63;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.hero-slider .hero-content h1 {
+    margin: 0 0 22px;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(42px, 5.5vw, 76px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+}
+
+.hero-slider .hero-content h1 span {
+    color: #f4ca63;
+}
+
+.hero-slider .hero-content p {
+    max-width: 620px;
+    margin: 0 0 32px;
+    color: #e0e8f3;
+    font-size: clamp(15px, 1.35vw, 19px);
+    line-height: 1.8;
+}
+
+/* Buttons */
+
+.hero-slider .hero-btns {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+}
+
+.hero-slider .btn {
+    display: inline-flex;
+    min-height: 52px;
+    padding: 0 27px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 750;
+    transition: all 0.25s ease;
+}
+
+.hero-slider .btn-primary {
+    color: #10213b;
+    background: #f4ca63;
+    border: 2px solid #f4ca63;
+}
+
+.hero-slider .btn-primary:hover {
+    color: #10213b;
+    background: #fff;
+    border-color: #fff;
+    transform: translateY(-3px);
+}
+
+.hero-slider .btn-outline {
+    color: #fff;
+    background: transparent;
+    border: 2px solid rgba(255,255,255,0.8);
+}
+
+.hero-slider .btn-outline:hover {
+    color: #10213b;
+    background: #fff;
+    border-color: #fff;
+    transform: translateY(-3px);
+}
+
+/* Previous / Next arrows */
+
+.hero-slider .hero-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 5;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    transform: translateY(-50%);
+    border: 1px solid rgba(255,255,255,0.55);
+    border-radius: 50%;
+    color: #fff;
+    background: rgba(5,19,42,0.55);
+    font-size: 19px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.hero-slider .hero-arrow:hover {
+    color: #10213b;
+    background: #f4ca63;
+    border-color: #f4ca63;
+}
+
+.hero-slider .hero-prev {
+    left: 24px;
+}
+
+.hero-slider .hero-next {
+    right: 24px;
+}
+
+/* Navigation dots */
+
+.hero-slider .hero-dots {
+    position: absolute;
+    bottom: 76px;
+    left: 50%;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    transform: translateX(-50%);
+}
+
+.hero-slider .hero-dots button {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.55);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.hero-slider .hero-dots button.active {
+    width: 30px;
+    background: #f4ca63;
+}
+
+/* Bottom information strip */
+
+.hero-slider .hero-bottom-label {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 4;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 7%;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    color: #d5dfed;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+    .hero-slider {
+        height: 690px;
+        min-height: 600px;
+    }
+
+    .hero-slider .hero-content {
+        width: 82%;
+        margin-left: 9%;
+        padding: 55px 0 110px;
+    }
+
+    .hero-slider .hero-content h1 {
+        font-size: clamp(39px, 8vw, 58px);
+    }
+
+    .hero-slider .hero-arrow {
+        width: 38px;
+        height: 38px;
+        font-size: 15px;
+    }
+
+    .hero-slider .hero-prev {
+        left: 10px;
+    }
+
+    .hero-slider .hero-next {
+        right: 10px;
+    }
+
+    .hero-slider .hero-bottom-label {
+        padding: 16px 5%;
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .hero-slider .hero-dots {
+        bottom: 65px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+    .hero-slider {
+        height: 650px;
+        min-height: 570px;
+    }
+
+    .hero-slider .overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(5,19,42,0.94),
+            rgba(5,19,42,0.72)
+        );
+    }
+
+    .hero-slider .hero-content {
+        width: 82%;
+        margin-left: 9%;
+        padding: 35px 0 100px;
+    }
+
+    .hero-slider .hero-tag {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .hero-slider .hero-content h1 {
+        font-size: 39px;
+        line-height: 1.12;
+    }
+
+    .hero-slider .hero-content p {
+        font-size: 14px;
+        line-height: 1.65;
+    }
+
+    .hero-slider .hero-btns {
+        gap: 10px;
+    }
+
+    .hero-slider .btn {
+        min-height: 46px;
+        padding: 0 17px;
+        font-size: 13px;
+    }
+
+    .hero-slider .hero-arrow {
+        top: auto;
+        bottom: 95px;
+        transform: none;
+        width: 34px;
+        height: 34px;
+    }
+
+    .hero-slider .hero-prev {
+        left: 12px;
+    }
+
+    .hero-slider .hero-next {
+        right: 12px;
+    }
+
+    .hero-slider .hero-dots {
+        bottom: 65px;
+    }
+
+    .hero-slider .hero-bottom-label {
+        padding: 13px 4%;
+        font-size: 8px;
+        letter-spacing: 0.5px;
+    }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-slider .slide,
+    .hero-slider .slide > img,
+    .hero-slider .btn {
+        transition: none;
+    }
+}
