@@ -607,3 +607,182 @@ button:hover {
         grid-template-columns: 1fr;
     }
 }
+
+/* ==========================================
+   SIYA PREMIUM SLIDER DESIGN
+========================================== */
+
+.siya-slider {
+    position: relative;
+    width: 100%;
+    max-width: 1250px;
+    min-height: 430px;
+    margin: 35px auto;
+    overflow: hidden;
+    border-radius: 22px;
+    background: #101d36;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.15);
+    isolation: isolate;
+}
+
+.siya-slide {
+    display: none;
+    width: 100%;
+    min-height: 430px;
+    padding: 65px 9%;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    color: #ffffff;
+    background:
+        linear-gradient(110deg, rgba(12, 25, 48, .96), rgba(25, 49, 82, .82));
+    animation: siyaSlideIn .65s ease both;
+}
+
+.siya-slide.active {
+    display: flex;
+}
+
+.siya-slide h2 {
+    color: #ffffff;
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.2;
+    margin: 12px 0;
+}
+
+.siya-slide h3 {
+    color: #f0c66d;
+}
+
+.siya-slide p {
+    color: #e5eaf2;
+    max-width: 700px;
+    font-size: 17px;
+    margin: 12px auto 22px;
+}
+
+.siya-slide a {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #d5a746;
+    color: #101d36;
+    font-weight: 800;
+    border-radius: 8px;
+    transition: .25s ease;
+}
+
+.siya-slide a:hover {
+    background: #f4dfad;
+    transform: translateY(-3px);
+}
+
+@keyframes siyaSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Navigation arrows */
+
+.siya-slider button[onclick*="moveSiyaSlide"] {
+    position: absolute;
+    top: 50%;
+    z-index: 10;
+    transform: translateY(-50%);
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 50%;
+    background: rgba(255,255,255,.16);
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.siya-slider button[onclick*="moveSiyaSlide"]:hover {
+    background: #d5a746;
+    color: #101d36;
+}
+
+.siya-slider button[onclick*="moveSiyaSlide(-1)"] {
+    left: 18px;
+}
+
+.siya-slider button[onclick*="moveSiyaSlide(1)"] {
+    right: 18px;
+}
+
+/* Navigation dots */
+
+#siyaDots {
+    position: absolute;
+    bottom: 18px;
+    left: 0;
+    right: 0;
+    z-index: 12;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+}
+
+#siyaDots .siya-dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 20px;
+    background: rgba(255,255,255,.55);
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+#siyaDots .siya-dot.active {
+    width: 30px;
+    background: #d5a746;
+}
+
+/* Mobile slider */
+
+@media (max-width: 700px) {
+    .siya-slider {
+        min-height: 370px;
+        margin: 22px 12px;
+        width: calc(100% - 24px);
+        border-radius: 15px;
+    }
+
+    .siya-slide {
+        min-height: 370px;
+        padding: 45px 48px 65px;
+    }
+
+    .siya-slide h2 {
+        font-size: 29px;
+    }
+
+    .siya-slide p {
+        font-size: 14px;
+    }
+
+    .siya-slider button[onclick*="moveSiyaSlide"] {
+        width: 34px;
+        height: 34px;
+        font-size: 19px;
+    }
+
+    .siya-slider button[onclick*="moveSiyaSlide(-1)"] {
+        left: 7px;
+    }
+
+    .siya-slider button[onclick*="moveSiyaSlide(1)"] {
+        right: 7px;
+    }
+}
