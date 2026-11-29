@@ -1,54 +1,85 @@
 
 /* ==========================================
-   SIYA SKILL ACADEMY — AUTO HERO SLIDER
+   SIYA SKILL ACADEMY — COMPLETE SLIDER
+   Auto Slide + Arrows + Dots + Mobile Swipe
 ========================================== */
 
 (function () {
+    "use strict";
+
     let currentSlide = 0;
     let sliderTimer = null;
     let slides = [];
     let dotsContainer = null;
     let slider = null;
+    let isPaused = false;
 
     function showSiyaSlide(index) {
         if (!slides.length) return;
 
         currentSlide = (index + slides.length) % slides.length;
 
-        slides.forEach((slide, i) => {
-            slide.classList.toggle("active", i === currentSlide);
-            slide.setAttribute(
-                "aria-hidden",
-                i === currentSlide ? "false" : "true"
-            );
+        slides.forEach(function (slide, i) {
+            const isActive = i === currentSlide;
+
+            slide.classList.toggle("active", isActive);
+            slide.setAttribute("aria-hidden", String(!isActive));
         });
 
         if (dotsContainer) {
             const dots = dotsContainer.querySelectorAll("button");
 
-            dots.forEach((dot, i) => {
-                dot.classList.toggle("active", i === currentSlide);
-                dot.setAttribute(
-                    "aria-current",
-                    i === currentSlide ? "true" : "false"
-                );
+            dots.forEach(function (dot, i) {
+                const isActive = i === currentSlide;
+
+                dot.classList.toggle("active", isActive);
+
+                if (isActive) {
+                    dot.setAttribute("aria-current", "true");
+                } else {
+                    dot.removeAttribute("aria-current");
+                }
             });
         }
     }
 
-    // Manual next / previous controls
+    function stopSiyaAutoSlide() {
+        if (sliderTimer !== null) {
+            clearInterval(sliderTimer);
+            sliderTimer = null;
+        }
+    }
+
+    function startSiyaAutoSlide() {
+        stopSiyaAutoSlide();
+
+        if (document.hidden || isPaused || slides.length < 2) return;
+
+        sliderTimer = setInterval(function () {
+            showSiyaSlide(currentSlide + 1);
+        }, 4000);
+    }
+
+    function restartSiyaAutoSlide() {
+        startSiyaAutoSlide();
+    }
+
+    // HTML arrow buttons call this function
     window.moveSiyaSlide = function (direction) {
-        showSiyaSlide(currentSlide + direction);
+        const step = Number(direction);
+
+        if (!Number.isFinite(step) || !slides.length) return;
+
+        showSiyaSlide(currentSlide + step);
         restartSiyaAutoSlide();
     };
 
-    // Create navigation dots
     function createSiyaDots() {
         if (!dotsContainer) return;
 
         dotsContainer.innerHTML = "";
 
-        slides.forEach((slide, index) => {
+        slides.forEach(function (slide, index) {
             const dot = document.createElement("button");
 
             dot.type = "button";
@@ -64,78 +95,66 @@
         });
     }
 
-    function startSiyaAutoSlide() {
-        stopSiyaAutoSlide();
-
-        sliderTimer = setInterval(function () {
-            if (!document.hidden) {
-                showSiyaSlide(currentSlide + 1);
-            }
-        }, 4000);
-    }
-
-    function stopSiyaAutoSlide() {
-        if (sliderTimer) {
-            clearInterval(sliderTimer);
-            sliderTimer = null;
-        }
-    }
-
-    function restartSiyaAutoSlide() {
-        startSiyaAutoSlide();
-    }
-
     function initSiyaSlider() {
-        slider = document.querySelector(".siya-slider");
+        slider = document.getElementById("siyaSlider") ||
+                 document.querySelector(".siya-slider");
+
+        dotsContainer = document.getElementById("siyaDots");
 
         if (!slider) {
-            console.warn("SIYA slider container not found.");
+            console.warn("SIYA slider not found.");
             return;
         }
 
         slides = Array.from(slider.querySelectorAll(".siya-slide"));
-        dotsContainer = document.getElementById("siyaDots");
 
         if (!slides.length) {
-            console.warn("No .siya-slide elements found.");
+            console.warn("No SIYA slides found.");
             return;
         }
 
         createSiyaDots();
 
-        const existingActive = slides.findIndex(slide =>
-            slide.classList.contains("active")
-        );
+        const activeIndex = slides.findIndex(function (slide) {
+            return slide.classList.contains("active");
+        });
 
-        currentSlide = existingActive >= 0 ? existingActive : 0;
+        currentSlide = activeIndex >= 0 ? activeIndex : 0;
 
         showSiyaSlide(currentSlide);
         startSiyaAutoSlide();
 
-        // Pause while mouse is over slider
-        slider.addEventListener("mouseenter", stopSiyaAutoSlide);
-        slider.addEventListener("mouseleave", startSiyaAutoSlide);
+        // Pause on mouse hover
+        slider.addEventListener("mouseenter", function () {
+            isPaused = true;
+            stopSiyaAutoSlide();
+        });
 
-        // Swipe support for mobile
+        slider.addEventListener("mouseleave", function () {
+            isPaused = false;
+            startSiyaAutoSlide();
+        });
+
+        // Mobile swipe support
         let touchStartX = 0;
+        let touchEndX = 0;
 
         slider.addEventListener("touchstart", function (event) {
             touchStartX = event.changedTouches[0].screenX;
         }, { passive: true });
 
         slider.addEventListener("touchend", function (event) {
-            const touchEndX = event.changedTouches[0].screenX;
+            touchEndX = event.changedTouches[0].screenX;
+
             const difference = touchStartX - touchEndX;
 
             if (Math.abs(difference) > 50) {
-                showSiyaSlide(
-                    currentSlide + (difference > 0 ? 1 : -1)
-                );
+                showSiyaSlide(currentSlide + (difference > 0 ? 1 : -1));
                 restartSiyaAutoSlide();
             }
         }, { passive: true });
 
-        // Stop when tab is hidden
+        // Pause when browser tab is hidden
         document.addEventListener("visibilitychange", function () {
             if (document.hidden) {
                 stopSiyaAutoSlide();
