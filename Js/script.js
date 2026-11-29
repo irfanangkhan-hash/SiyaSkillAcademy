@@ -1,4 +1,3 @@
-/* =====================================================
 
 /* =====================================================
    SIYA SKILL ACADEMY — FINAL WEBSITE JAVASCRIPT
@@ -67,160 +66,180 @@ document.addEventListener("DOMContentLoaded", function () {
             if (window.innerWidth > 768) closeMenu();
         });
     }
-/* ==============================================
-   2. SIYA SKILL ACADEMY - 10 SLIDE HERO SLIDER
-============================================== */
 
-const heroSlider = document.querySelector(".hero-slider");
-const heroSlides = document.querySelectorAll(".hero-slider .slide");
-const heroDots = document.getElementById("siyaDots");
 
-let currentSlide = 0;
-let slideTimer = null;
-let sliderPaused = false;
+    /* ==============================================
+       2. SIYA SKILL ACADEMY - 10 SLIDE HERO SLIDER
+    ============================================== */
 
-if (heroSlider && heroSlides.length > 0) {
+    const heroSlider = document.querySelector(".hero-slider");
+    const heroSlides = document.querySelectorAll(".hero-slider .slide");
+    const heroDots = document.getElementById("siyaDots");
 
-    // CREATE NAVIGATION DOTS
-    if (heroDots) {
+    let currentSlide = 0;
+    let slideTimer = null;
+    let sliderPaused = false;
 
-        heroDots.innerHTML = "";
+    if (heroSlider && heroSlides.length > 0) {
 
-        heroSlides.forEach(function (_, index) {
-
-            const dot = document.createElement("button");
-
-            dot.type = "button";
-            dot.setAttribute(
-                "aria-label",
-                "Go to slide " + (index + 1)
-            );
-
-            dot.addEventListener("click", function () {
-                showSiyaSlide(index);
-                restartSiyaSlider();
-            });
-
-            heroDots.appendChild(dot);
-        });
-    }
-
-    // SHOW SELECTED SLIDE
-    function showSiyaSlide(index) {
-
-        currentSlide =
-            (index + heroSlides.length) % heroSlides.length;
-
-        heroSlides.forEach(function (slide, i) {
-            slide.classList.toggle("active", i === currentSlide);
+        // FIND THE EXISTING ACTIVE SLIDE
+        heroSlides.forEach(function (slide, index) {
+            if (slide.classList.contains("active")) {
+                currentSlide = index;
+            }
         });
 
+        // CREATE NAVIGATION DOTS
         if (heroDots) {
 
-            const dots = heroDots.querySelectorAll("button");
+            heroDots.innerHTML = "";
 
-            dots.forEach(function (dot, i) {
-                dot.classList.toggle("active", i === currentSlide);
+            heroSlides.forEach(function (_, index) {
+
+                const dot = document.createElement("button");
+
+                dot.type = "button";
+                dot.className = "hero-dot";
+                dot.setAttribute(
+                    "aria-label",
+                    "Go to slide " + (index + 1)
+                );
+
+                dot.addEventListener("click", function () {
+                    showSiyaSlide(index);
+                    restartSiyaSlider();
+                });
+
+                heroDots.appendChild(dot);
             });
         }
-    }
 
-    // MANUAL PREVIOUS / NEXT
-    window.moveSiyaSlide = function (direction) {
+        // SHOW SELECTED SLIDE
+        function showSiyaSlide(index) {
 
-        showSiyaSlide(currentSlide + direction);
-        restartSiyaSlider();
-    };
+            currentSlide =
+                (index + heroSlides.length) % heroSlides.length;
 
-    // STOP AUTO SLIDER
-    function stopSiyaSlider() {
+            heroSlides.forEach(function (slide, i) {
+                slide.classList.toggle("active", i === currentSlide);
+            });
 
-        if (slideTimer !== null) {
-            clearInterval(slideTimer);
-            slideTimer = null;
-        }
-    }
+            if (heroDots) {
 
-    // START AUTO SLIDER
-    function startSiyaSlider() {
+                const dots = heroDots.querySelectorAll("button");
 
-        stopSiyaSlider();
-
-        if (sliderPaused || document.hidden) return;
-
-        slideTimer = setInterval(function () {
-            showSiyaSlide(currentSlide + 1);
-        }, 4000);
-    }
-
-    // RESTART TIMER
-    function restartSiyaSlider() {
-        startSiyaSlider();
-    }
-
-    // PAUSE ON MOUSE HOVER
-    heroSlider.addEventListener("mouseenter", function () {
-        sliderPaused = true;
-        stopSiyaSlider();
-    });
-
-    heroSlider.addEventListener("mouseleave", function () {
-        sliderPaused = false;
-        startSiyaSlider();
-    });
-
-    // MOBILE SWIPE SUPPORT
-    let touchStartX = 0;
-    let touchEndX = 0;
-
-    heroSlider.addEventListener("touchstart", function (event) {
-
-        if (!event.changedTouches.length) return;
-
-        touchStartX = event.changedTouches[0].clientX;
-
-    }, { passive: true });
-
-    heroSlider.addEventListener("touchend", function (event) {
-
-        if (!event.changedTouches.length) return;
-
-        touchEndX = event.changedTouches[0].clientX;
-
-        const difference = touchStartX - touchEndX;
-
-        if (Math.abs(difference) > 50) {
-            window.moveSiyaSlide(difference > 0 ? 1 : -1);
+                dots.forEach(function (dot, i) {
+                    dot.classList.toggle("active", i === currentSlide);
+                    dot.setAttribute(
+                        "aria-current",
+                        i === currentSlide ? "true" : "false"
+                    );
+                });
+            }
         }
 
-    }, { passive: true });
+        // MANUAL PREVIOUS / NEXT BUTTONS
+        window.moveSiyaSlide = function (direction) {
 
-    // PAUSE WHEN TAB IS HIDDEN
-    document.addEventListener("visibilitychange", function () {
+            showSiyaSlide(currentSlide + Number(direction));
+            restartSiyaSlider();
+        };
 
-        if (document.hidden) {
+        // STOP SLIDER
+        function stopSiyaSlider() {
+
+            if (slideTimer !== null) {
+                clearInterval(slideTimer);
+                slideTimer = null;
+            }
+        }
+
+        // START AUTOMATIC SLIDER
+        function startSiyaSlider() {
+
             stopSiyaSlider();
-        } else {
+
+            if (
+                sliderPaused ||
+                document.hidden ||
+                heroSlides.length < 2
+            ) {
+                return;
+            }
+
+            slideTimer = setInterval(function () {
+                showSiyaSlide(currentSlide + 1);
+            }, 4000);
+        }
+
+        // RESTART TIMER
+        function restartSiyaSlider() {
             startSiyaSlider();
         }
-    });
 
-    // INITIALIZE SLIDER
-    showSiyaSlide(0);
-    startSiyaSlider();
+        // PAUSE ON MOUSE HOVER
+        heroSlider.addEventListener("mouseenter", function () {
+            sliderPaused = true;
+            stopSiyaSlider();
+        });
 
-    console.log(
-        "SIYA Hero Slider initialized successfully:",
-        heroSlides.length,
-        "slides"
-    );
+        heroSlider.addEventListener("mouseleave", function () {
+            sliderPaused = false;
+            startSiyaSlider();
+        });
 
-} else {
+        // MOBILE SWIPE SUPPORT
+        let touchStartX = 0;
 
-    console.error(
-        "SIYA Hero Slider Error: Check .hero-slider and .slide HTML classes."
-    );
-}
+        heroSlider.addEventListener("touchstart", function (event) {
+
+            if (event.changedTouches.length > 0) {
+                touchStartX = event.changedTouches[0].clientX;
+            }
+
+        }, { passive: true });
+
+        heroSlider.addEventListener("touchend", function (event) {
+
+            if (event.changedTouches.length === 0) return;
+
+            const touchEndX = event.changedTouches[0].clientX;
+            const difference = touchStartX - touchEndX;
+
+            if (Math.abs(difference) > 50) {
+                window.moveSiyaSlide(difference > 0 ? 1 : -1);
+            }
+
+        }, { passive: true });
+
+        // PAUSE WHEN BROWSER TAB IS HIDDEN
+        document.addEventListener("visibilitychange", function () {
+
+            if (document.hidden) {
+                stopSiyaSlider();
+            } else {
+                startSiyaSlider();
+            }
+        });
+
+        // INITIALIZE SLIDER
+        showSiyaSlide(currentSlide);
+        startSiyaSlider();
+
+        console.log(
+            "SIYA Slider Started Successfully:",
+            heroSlides.length,
+            "slides found."
+        );
+
+    } else {
+
+        console.error(
+            "SIYA Slider Error: .hero-slider or .slide elements not found."
+        );
+    }
+
+
     /* ==============================================
        3. WHATSAPP FORM CONFIGURATION
     ============================================== */
