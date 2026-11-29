@@ -1,6 +1,6 @@
 
 /* =====================================================
-   SIYA SKILL ACADEMY — FINAL WEBSITE JAVASCRIPT
+   SIYA SKILL ACADEMY — FINAL FIXED JAVASCRIPT
    By Gejwaal Group
    Mobile Menu + 10 Slide Slider + WhatsApp Forms
 ===================================================== */
@@ -67,108 +67,169 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-  
+    /* ==============================================
+       2. WEBSITE LOADER
+    ============================================== */
 
-/* =========================
-   WEBSITE LOADER
-========================= */
+    window.addEventListener("load", function () {
+        const loader = document.getElementById("loader");
 
-window.addEventListener("load", function(){
-
-document.getElementById("loader").style.display = "none";
-
-});
-
-
-/* =========================
-   MOBILE MENU TOGGLE
-========================= */
-
-function toggleMenu(){
-
-document.getElementById("navLinks").classList.toggle("active");
-
-}
-
-
-/* =========================
-   HERO SLIDER
-========================= */
-
-const slides = document.querySelectorAll(".slide");
-
-const nextBtn = document.querySelector(".next");
-
-const prevBtn = document.querySelector(".prev");
-
-if(nextBtn){
-nextBtn.addEventListener("click", nextSlide);
-}
-
-if(prevBtn){
-prevBtn.addEventListener("click", prevSlide);
-}  
-
-let currentSlide = 0;
-
-/* SHOW SLIDE */
-
-function showSlide(index){
-
-slides.forEach((slide)=>{
-
-slide.classList.remove("active");
-
-});
-
-slides[index].classList.add("active");
-
-}
-
-/* NEXT SLIDE */
-
-function nextSlide(){
-
-currentSlide++;
-
-if(currentSlide >= slides.length){
-
-currentSlide = 0;
-
-}
-
-showSlide(currentSlide);
-
-}
-
-/* PREVIOUS SLIDE */
-
-function prevSlide(){
-
-currentSlide--;
-
-if(currentSlide < 0){
-
-currentSlide = slides.length - 1;
-
-}
-
-showSlide(currentSlide);
-
-}
-
-/* AUTO SLIDE */
-
-setInterval(nextSlide, 5000);
-
-/* BUTTON EVENTS */
-
-nextBtn.addEventListener("click", nextSlide);
-
-prevBtn.addEventListener("click", prevSlide);
+        if (loader) {
+            loader.style.display = "none";
+        }
+    });
 
     /* ==============================================
-       3. WHATSAPP FORM CONFIGURATION
+       3. SIYA SKILL ACADEMY - 10 SLIDE HERO SLIDER
+    ============================================== */
+
+    const heroSlider = document.querySelector(".hero-slider");
+
+    if (heroSlider) {
+
+        const slides = Array.from(
+            heroSlider.querySelectorAll(".slide")
+        );
+
+        const nextBtn = heroSlider.querySelector(".hero-next");
+        const prevBtn = heroSlider.querySelector(".hero-prev");
+        const dotsContainer = document.getElementById("siyaDots");
+
+        let currentSlide = 0;
+        let slideTimer = null;
+
+        if (slides.length > 0) {
+
+            // CREATE SLIDE DOTS
+            if (dotsContainer) {
+
+                dotsContainer.innerHTML = "";
+
+                slides.forEach(function (_, index) {
+
+                    const dot = document.createElement("button");
+
+                    dot.type = "button";
+                    dot.setAttribute(
+                        "aria-label",
+                        "Go to slide " + (index + 1)
+                    );
+
+                    dot.addEventListener("click", function () {
+                        showSlide(index);
+                        restartSlider();
+                    });
+
+                    dotsContainer.appendChild(dot);
+                });
+            }
+
+            // SHOW SELECTED SLIDE
+            function showSlide(index) {
+
+                currentSlide = (index + slides.length) % slides.length;
+
+                slides.forEach(function (slide, i) {
+                    slide.classList.toggle(
+                        "active",
+                        i === currentSlide
+                    );
+                });
+
+                if (dotsContainer) {
+
+                    const dots = dotsContainer.querySelectorAll("button");
+
+                    dots.forEach(function (dot, i) {
+                        dot.classList.toggle(
+                            "active",
+                            i === currentSlide
+                        );
+                    });
+                }
+            }
+
+            // NEXT SLIDE
+            function nextSlide() {
+                showSlide(currentSlide + 1);
+            }
+
+            // PREVIOUS SLIDE
+            function previousSlide() {
+                showSlide(currentSlide - 1);
+            }
+
+            // AUTO SLIDER
+            function startSlider() {
+
+                clearInterval(slideTimer);
+
+                slideTimer = setInterval(function () {
+                    nextSlide();
+                }, 5000);
+            }
+
+            // RESTART TIMER AFTER MANUAL CLICK
+            function restartSlider() {
+                startSlider();
+            }
+
+            // NEXT BUTTON EVENT
+            if (nextBtn) {
+                nextBtn.addEventListener("click", function () {
+                    nextSlide();
+                    restartSlider();
+                });
+            }
+
+            // PREVIOUS BUTTON EVENT
+            if (prevBtn) {
+                prevBtn.addEventListener("click", function () {
+                    previousSlide();
+                    restartSlider();
+                });
+            }
+
+            // PAUSE WHEN MOUSE ENTERS SLIDER
+            heroSlider.addEventListener("mouseenter", function () {
+                clearInterval(slideTimer);
+            });
+
+            // RESUME WHEN MOUSE LEAVES SLIDER
+            heroSlider.addEventListener("mouseleave", function () {
+                startSlider();
+            });
+
+            // PAUSE WHEN TAB IS HIDDEN
+            document.addEventListener("visibilitychange", function () {
+
+                if (document.hidden) {
+                    clearInterval(slideTimer);
+                } else {
+                    startSlider();
+                }
+            });
+
+            // INITIALIZE SLIDER
+            showSlide(0);
+            startSlider();
+
+            console.log(
+                "SIYA HERO SLIDER STARTED:",
+                slides.length,
+                "slides found."
+            );
+
+        } else {
+            console.error("SIYA SLIDER ERROR: No slides found.");
+        }
+
+    } else {
+        console.error("SIYA SLIDER ERROR: .hero-slider not found.");
+    }
+
+    /* ==============================================
+       4. WHATSAPP FORM CONFIGURATION
     ============================================== */
 
     const whatsappNumber = "919058684036";
@@ -188,9 +249,8 @@ prevBtn.addEventListener("click", prevSlide);
         }
     }
 
-
     /* ==============================================
-       4. TEACHER REGISTRATION FORM
+       5. TEACHER REGISTRATION FORM
     ============================================== */
 
     const teacherForm = document.getElementById("teacherForm");
@@ -221,9 +281,8 @@ prevBtn.addEventListener("click", prevSlide);
         });
     }
 
-
     /* ==============================================
-       5. STUDENT ENQUIRY FORM
+       6. STUDENT ENQUIRY FORM
     ============================================== */
 
     const studentForm = document.getElementById("studentForm");
@@ -251,9 +310,8 @@ prevBtn.addEventListener("click", prevSlide);
         });
     }
 
-
     /* ==============================================
-       6. AUTOMATIC COPYRIGHT YEAR
+       7. AUTOMATIC COPYRIGHT YEAR
     ============================================== */
 
     const currentYear = document.getElementById("currentYear");
@@ -262,9 +320,8 @@ prevBtn.addEventListener("click", prevSlide);
         currentYear.textContent = new Date().getFullYear();
     }
 
-
     /* ==============================================
-       7. SMOOTH INTERNAL NAVIGATION
+       8. SMOOTH INTERNAL NAVIGATION
     ============================================== */
 
     const reducedMotion = window.matchMedia(
@@ -297,9 +354,8 @@ prevBtn.addEventListener("click", prevSlide);
         });
     });
 
-
     console.log(
-        "SIYA Skill Academy: Website JavaScript loaded successfully."
+        "SIYA SKILL ACADEMY: All JavaScript features initialized."
     );
 
 });
