@@ -1,28 +1,54 @@
 
-// ======================================================
-// SIYA SKILL ACADEMY - FINAL WEBSITE JAVASCRIPT
-// ======================================================
+/* ==========================================
+   SIYA SKILL ACADEMY — AUTO HERO SLIDER
+========================================== */
 
-document.addEventListener("DOMContentLoaded", function () {
-
-    // --------------------------------------------------
-    // 1. SIYA 10 SLIDE SLIDER
-    // --------------------------------------------------
-
-    const slider = document.querySelector(".siya-slider");
-    const slides = document.querySelectorAll(".siya-slider .siya-slide");
-    const dotsContainer = document.getElementById("siyaDots");
-
+(function () {
     let currentSlide = 0;
-    let sliderInterval = null;
+    let sliderTimer = null;
+    let slides = [];
+    let dotsContainer = null;
+    let slider = null;
 
-    if (slider && slides.length > 0 && dotsContainer) {
+    function showSiyaSlide(index) {
+        if (!slides.length) return;
 
-        // Create slider dots
+        currentSlide = (index + slides.length) % slides.length;
+
+        slides.forEach((slide, i) => {
+            slide.classList.toggle("active", i === currentSlide);
+            slide.setAttribute(
+                "aria-hidden",
+                i === currentSlide ? "false" : "true"
+            );
+        });
+
+        if (dotsContainer) {
+            const dots = dotsContainer.querySelectorAll("button");
+
+            dots.forEach((dot, i) => {
+                dot.classList.toggle("active", i === currentSlide);
+                dot.setAttribute(
+                    "aria-current",
+                    i === currentSlide ? "true" : "false"
+                );
+            });
+        }
+    }
+
+    // Manual next / previous controls
+    window.moveSiyaSlide = function (direction) {
+        showSiyaSlide(currentSlide + direction);
+        restartSiyaAutoSlide();
+    };
+
+    // Create navigation dots
+    function createSiyaDots() {
+        if (!dotsContainer) return;
+
         dotsContainer.innerHTML = "";
 
-        slides.forEach(function (slide, index) {
-
+        slides.forEach((slide, index) => {
             const dot = document.createElement("button");
 
             dot.type = "button";
@@ -31,182 +57,97 @@ document.addEventListener("DOMContentLoaded", function () {
 
             dot.addEventListener("click", function () {
                 showSiyaSlide(index);
-                restartSiyaAutoplay();
+                restartSiyaAutoSlide();
             });
 
             dotsContainer.appendChild(dot);
         });
+    }
 
-        const dots = dotsContainer.querySelectorAll(".siya-dot");
+    function startSiyaAutoSlide() {
+        stopSiyaAutoSlide();
 
-        // Show selected slide
-        function showSiyaSlide(index) {
-
-            currentSlide = (index + slides.length) % slides.length;
-
-            slides.forEach(function (slide, i) {
-
-                const isActive = i === currentSlide;
-
-                slide.classList.toggle("active", isActive);
-                slide.style.display = isActive ? "grid" : "none";
-
-            });
-
-            dots.forEach(function (dot, i) {
-
-                dot.classList.toggle("active", i === currentSlide);
-
-            });
-        }
-
-        // Make arrow function globally available
-        window.moveSiyaSlide = function (direction) {
-
-            showSiyaSlide(currentSlide + direction);
-            restartSiyaAutoplay();
-
-        };
-
-        // Automatic slider
-        function startSiyaAutoplay() {
-
-            clearInterval(sliderInterval);
-
-            sliderInterval = setInterval(function () {
-
+        sliderTimer = setInterval(function () {
+            if (!document.hidden) {
                 showSiyaSlide(currentSlide + 1);
+            }
+        }, 4000);
+    }
 
-            }, 4000);
+    function stopSiyaAutoSlide() {
+        if (sliderTimer) {
+            clearInterval(sliderTimer);
+            sliderTimer = null;
+        }
+    }
+
+    function restartSiyaAutoSlide() {
+        startSiyaAutoSlide();
+    }
+
+    function initSiyaSlider() {
+        slider = document.querySelector(".siya-slider");
+
+        if (!slider) {
+            console.warn("SIYA slider container not found.");
+            return;
         }
 
-        function stopSiyaAutoplay() {
-            clearInterval(sliderInterval);
+        slides = Array.from(slider.querySelectorAll(".siya-slide"));
+        dotsContainer = document.getElementById("siyaDots");
+
+        if (!slides.length) {
+            console.warn("No .siya-slide elements found.");
+            return;
         }
 
-        function restartSiyaAutoplay() {
-            startSiyaAutoplay();
-        }
+        createSiyaDots();
 
-        // Pause when mouse enters slider
-        slider.addEventListener("mouseenter", stopSiyaAutoplay);
-        slider.addEventListener("mouseleave", startSiyaAutoplay);
+        const existingActive = slides.findIndex(slide =>
+            slide.classList.contains("active")
+        );
 
-        // Pause while touching slider on mobile
-        slider.addEventListener("touchstart", stopSiyaAutoplay, { passive: true });
-        slider.addEventListener("touchend", startSiyaAutoplay, { passive: true });
+        currentSlide = existingActive >= 0 ? existingActive : 0;
 
-        // Start first slide and autoplay
-        showSiyaSlide(0);
-        startSiyaAutoplay();
+        showSiyaSlide(currentSlide);
+        startSiyaAutoSlide();
 
-        console.log("SIYA Slider successfully initialized:", slides.length, "slides");
+        // Pause while mouse is over slider
+        slider.addEventListener("mouseenter", stopSiyaAutoSlide);
+        slider.addEventListener("mouseleave", startSiyaAutoSlide);
 
+        // Swipe support for mobile
+        let touchStartX = 0;
+
+        slider.addEventListener("touchstart", function (event) {
+            touchStartX = event.changedTouches[0].screenX;
+        }, { passive: true });
+
+        slider.addEventListener("touchend", function (event) {
+            const touchEndX = event.changedTouches[0].screenX;
+            const difference = touchStartX - touchEndX;
+
+            if (Math.abs(difference) > 50) {
+                showSiyaSlide(
+                    currentSlide + (difference > 0 ? 1 : -1)
+                );
+                restartSiyaAutoSlide();
+            }
+        }, { passive: true });
+
+        // Stop when tab is hidden
+        document.addEventListener("visibilitychange", function () {
+            if (document.hidden) {
+                stopSiyaAutoSlide();
+            } else {
+                startSiyaAutoSlide();
+            }
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initSiyaSlider);
     } else {
-
-        console.error("SIYA Slider Error: Slider, slides, or dots container not found.");
-
+        initSiyaSlider();
     }
-
-
-    // --------------------------------------------------
-    // 2. MOBILE NAVIGATION
-    // --------------------------------------------------
-
-    const menuToggle = document.getElementById("menuToggle");
-    const navMenu = document.getElementById("navMenu");
-
-    if (menuToggle && navMenu) {
-
-        menuToggle.addEventListener("click", function () {
-            navMenu.classList.toggle("active");
-        });
-
-        navMenu.querySelectorAll("a").forEach(function (link) {
-
-            link.addEventListener("click", function () {
-                navMenu.classList.remove("active");
-            });
-
-        });
-    }
-
-
-    // --------------------------------------------------
-    // 3. CURRENT YEAR
-    // --------------------------------------------------
-
-    const yearElement = document.getElementById("currentYear");
-
-    if (yearElement) {
-        yearElement.textContent = new Date().getFullYear();
-    }
-
-
-    // --------------------------------------------------
-    // 4. TEACHER REGISTRATION FORM
-    // --------------------------------------------------
-
-    const teacherForm = document.getElementById("teacherForm");
-
-    if (teacherForm) {
-
-        teacherForm.addEventListener("submit", function (event) {
-
-            event.preventDefault();
-
-            if (!teacherForm.reportValidity()) return;
-
-            const data = new FormData(teacherForm);
-
-            const message =
-                "SIYA SKILL ACADEMY - TEACHER APPLICATION\n\n" +
-                "Name: " + data.get("name") + "\n" +
-                "Mobile: " + data.get("phone") + "\n" +
-                "City: " + data.get("city") + "\n" +
-                "Category: " + data.get("category") + "\n" +
-                "Qualification: " + data.get("qualification") + "\n" +
-                "Experience: " + data.get("experience") + "\n" +
-                "Additional Details: " + data.get("details");
-
-            window.open(
-                "https://wa.me/919058684036?text=" + encodeURIComponent(message),
-                "_blank"
-            );
-
-        });
-    }
-
-
-    // --------------------------------------------------
-    // 5. STUDENT ENQUIRY FORM
-    // --------------------------------------------------
-
-    const studentForm = document.getElementById("studentForm");
-
-    if (studentForm) {
-
-        studentForm.addEventListener("submit", function (event) {
-
-            event.preventDefault();
-
-            if (!studentForm.reportValidity()) return;
-
-            const data = new FormData(studentForm);
-
-            const message =
-                "SIYA SKILL ACADEMY - STUDENT ENQUIRY\n\n" +
-                "Name: " + data.get("name") + "\n" +
-                "Mobile: " + data.get("phone") + "\n" +
-                "Course: " + data.get("course") + "\n" +
-                "City: " + data.get("city");
-
-            window.open(
-                "https://wa.me/919058684036?text=" + encodeURIComponent(message),
-                "_blank"
-            );
-
-        });
-    }
-
-});
+})();
