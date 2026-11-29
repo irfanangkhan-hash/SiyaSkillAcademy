@@ -68,100 +68,104 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
   
-/* ==============================================
-   SIYA SKILL ACADEMY - FIXED 10 SLIDE SLIDER
-============================================== */
 
-const heroSlider = document.querySelector(".hero-slider");
+/* =========================
+   WEBSITE LOADER
+========================= */
 
-if (heroSlider) {
+window.addEventListener("load", function(){
 
-    const slides = Array.from(
-        heroSlider.querySelectorAll(".slide")
-    );
+document.getElementById("loader").style.display = "none";
 
-    const dotsContainer = document.getElementById("siyaDots");
-    const prevButton = heroSlider.querySelector(".hero-prev");
-    const nextButton = heroSlider.querySelector(".hero-next");
+});
 
-    let currentSlide = 0;
-    let slideTimer;
 
-    function showSlide(index) {
+/* =========================
+   MOBILE MENU TOGGLE
+========================= */
 
-        currentSlide = (index + slides.length) % slides.length;
+function toggleMenu(){
 
-        slides.forEach((slide, i) => {
-            slide.classList.toggle("active", i === currentSlide);
-        });
+document.getElementById("navLinks").classList.toggle("active");
 
-        if (dotsContainer) {
-            const dots = dotsContainer.querySelectorAll("button");
-
-            dots.forEach((dot, i) => {
-                dot.classList.toggle("active", i === currentSlide);
-            });
-        }
-    }
-
-    // CREATE DOTS
-    if (dotsContainer) {
-        dotsContainer.innerHTML = "";
-
-        slides.forEach((_, index) => {
-            const dot = document.createElement("button");
-
-            dot.type = "button";
-            dot.setAttribute("aria-label", "Slide " + (index + 1));
-
-            dot.addEventListener("click", function () {
-                showSlide(index);
-                restartSlider();
-            });
-
-            dotsContainer.appendChild(dot);
-        });
-    }
-
-    // NEXT BUTTON
-    if (nextButton) {
-        nextButton.addEventListener("click", function () {
-            showSlide(currentSlide + 1);
-            restartSlider();
-        });
-    }
-
-    // PREVIOUS BUTTON
-    if (prevButton) {
-        prevButton.addEventListener("click", function () {
-            showSlide(currentSlide - 1);
-            restartSlider();
-        });
-    }
-
-    // AUTOMATIC SLIDER
-    function startSlider() {
-        clearInterval(slideTimer);
-
-        slideTimer = setInterval(function () {
-            showSlide(currentSlide + 1);
-        }, 4000);
-    }
-
-    function restartSlider() {
-        startSlider();
-    }
-
-    // INITIALIZE
-    showSlide(0);
-    startSlider();
-
-    console.log("SIYA SLIDER WORKING:", slides.length, "slides");
-
-} else {
-    console.error("ERROR: HERO SLIDER NOT FOUND");
 }
 
+
+/* =========================
+   HERO SLIDER
+========================= */
+
+const slides = document.querySelectorAll(".slide");
+
+const nextBtn = document.querySelector(".next");
+
+const prevBtn = document.querySelector(".prev");
+
+if(nextBtn){
+nextBtn.addEventListener("click", nextSlide);
+}
+
+if(prevBtn){
+prevBtn.addEventListener("click", prevSlide);
+}  
+
+let currentSlide = 0;
+
+/* SHOW SLIDE */
+
+function showSlide(index){
+
+slides.forEach((slide)=>{
+
+slide.classList.remove("active");
+
+});
+
+slides[index].classList.add("active");
+
+}
+
+/* NEXT SLIDE */
+
+function nextSlide(){
+
+currentSlide++;
+
+if(currentSlide >= slides.length){
+
+currentSlide = 0;
+
+}
+
+showSlide(currentSlide);
+
+}
+
+/* PREVIOUS SLIDE */
+
+function prevSlide(){
+
+currentSlide--;
+
+if(currentSlide < 0){
+
+currentSlide = slides.length - 1;
+
+}
+
+showSlide(currentSlide);
+
+}
+
+/* AUTO SLIDE */
+
+setInterval(nextSlide, 5000);
+
+/* BUTTON EVENTS */
+
+nextBtn.addEventListener("click", nextSlide);
+
+prevBtn.addEventListener("click", prevSlide);
 
     /* ==============================================
        3. WHATSAPP FORM CONFIGURATION
