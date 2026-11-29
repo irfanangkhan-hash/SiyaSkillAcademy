@@ -789,6 +789,149 @@
                 transition: none;
             }
         }
+        /* ===== SIYA SKILL ACADEMY POPUP ===== */
+
+.academy-popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 99999;
+}
+
+.academy-popup-overlay.show {
+  display: flex;
+  animation: popupFade 0.35s ease;
+}
+
+.academy-popup {
+  position: relative;
+  background: #fff;
+  width: 100%;
+  max-width: 430px;
+  padding: 35px 25px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+  animation: popupScale 0.35s ease;
+}
+
+.popup-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  border: none;
+  background: none;
+  font-size: 30px;
+  color: #777;
+  cursor: pointer;
+}
+
+.popup-badge {
+  display: inline-block;
+  background: #fce4ef;
+  color: #8b1e5a;
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.academy-popup h2 {
+  color: #8b1e5a;
+  font-size: 27px;
+  margin: 18px 0 8px;
+}
+
+.popup-tagline {
+  color: #555;
+  font-size: 15px;
+  margin-bottom: 22px;
+}
+
+.popup-courses {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.popup-courses div {
+  background: #fff0f6;
+  color: #6b1745;
+  padding: 13px 8px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.popup-message {
+  color: #555;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.popup-whatsapp {
+  display: block;
+  text-decoration: none;
+  color: #fff;
+  background: #25d366;
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: bold;
+  margin-top: 18px;
+  transition: 0.3s;
+}
+
+.popup-whatsapp:hover {
+  background: #1eae55;
+  transform: translateY(-2px);
+}
+
+.popup-later {
+  border: none;
+  background: transparent;
+  color: #777;
+  cursor: pointer;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+@keyframes popupFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popupScale {
+  from {
+    transform: scale(0.85);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .academy-popup {
+    padding: 32px 18px 25px;
+  }
+
+  .academy-popup h2 {
+    font-size: 23px;
+  }
+
+  .popup-courses div {
+    font-size: 12px;
+  }
+}
     </style>
 </head>
 
@@ -1655,7 +1798,87 @@
         console.log("SIYA SKILL ACADEMY: All website features initialized.");
 
     });
-    </script>
+        // ===== SIYA SKILL ACADEMY POPUP =====
 
+const academyPopup = document.getElementById("academy-popup");
+const popupClose = document.getElementById("popup-close");
+const popupLater = document.getElementById("popup-later");
+
+function closeAcademyPopup() {
+  academyPopup.classList.remove("show");
+
+  // Current browser session mein dobara nahi dikhayega
+  sessionStorage.setItem("academyPopupClosed", "true");
+}
+
+// Website load hone ke 3 seconds baad popup
+window.addEventListener("load", function () {
+  if (!sessionStorage.getItem("academyPopupClosed")) {
+    setTimeout(function () {
+      academyPopup.classList.add("show");
+    }, 3000);
+  }
+});
+
+// Close button
+popupClose.addEventListener("click", closeAcademyPopup);
+
+// Maybe Later button
+popupLater.addEventListener("click", closeAcademyPopup);
+
+// Popup ke bahar click karne par close
+academyPopup.addEventListener("click", function (event) {
+  if (event.target === academyPopup) {
+    closeAcademyPopup();
+  }
+});
+
+// Escape key se close
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape") {
+    closeAcademyPopup();
+  }
+});
+    </script>
+    
+<!-- SIYA SKILL ACADEMY POPUP -->
+<div id="academy-popup" class="academy-popup-overlay">
+  <div class="academy-popup">
+
+    <button class="popup-close" id="popup-close">&times;</button>
+
+    <span class="popup-badge">ADMISSIONS OPEN</span>
+
+    <h2>Siya Skill Academy</h2>
+
+    <p class="popup-tagline">
+      Learn a Skill. Build Your Future.
+    </p>
+
+    <div class="popup-courses">
+      <div>💃 Dance Classes</div>
+      <div>🧵 Tailoring Classes</div>
+      <div>💄 Beauty Parlour Courses</div>
+      <div>📚 Tuition Classes</div>
+    </div>
+
+    <p class="popup-message">
+      Admissions are open! Join our academy and start learning today.
+    </p>
+
+    <a
+      href="https://wa.me/919058684036"
+      target="_blank"
+      class="popup-whatsapp"
+    >
+      Enquire on WhatsApp
+    </a>
+
+    <button id="popup-later" class="popup-later">
+      Maybe Later
+    </button>
+
+  </div>
+</div>
 </body>
 </html>
