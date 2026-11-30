@@ -2249,24 +2249,28 @@ if (siyaCourse) {
   });
 }
 
-// WhatsApp enquiry
-if (siyaWhatsApp) {
+/* =========================================
+   SIYA SKILL ACADEMY - WHATSAPP ENQUIRY
+========================================= */
+
+const SIYA_WHATSAPP_NUMBER = "919058684036";
+
+// WhatsApp Enquiry Button
+if (siyaWhatsApp && siyaCourse) {
 
   siyaWhatsApp.addEventListener("click", function () {
 
-    const selectedCourse = siyaCourse.value;
+    // Get selected course
+    const selectedCourse = siyaCourse.value.trim();
 
-    // Require course selection
+    // Validate course selection
     if (!selectedCourse) {
       alert("Please select a course first.");
       siyaCourse.focus();
       return;
     }
 
-    // Academy WhatsApp Number
-    const SIYA_WHATSAPP_NUMBER = "919058684036";
-
-    // Pre-filled enquiry message
+    // Create enquiry message
     const message =
       "Hello SIYA Skill Academy!\n\n" +
       "I am interested in admission/enquiry.\n" +
@@ -2274,105 +2278,101 @@ if (siyaWhatsApp) {
       "Please share course details, fees and upcoming batch information.\n\n" +
       "Thank you.";
 
+    // Create WhatsApp URL
     const whatsappURL =
       "https://wa.me/" +
       SIYA_WHATSAPP_NUMBER +
       "?text=" +
       encodeURIComponent(message);
 
-    // Track WhatsApp enquiry click
-    trackSiyaPopup("siya_popup_whatsapp_click", {
-      selected_course: selectedCourse
-    });
+    // Track WhatsApp enquiry
+    try {
+      if (typeof trackSiyaPopup === "function") {
+        trackSiyaPopup("siya_popup_whatsapp_click", {
+          selected_course: selectedCourse
+        });
+      }
+    } catch (error) {
+      console.warn("SIYA Popup analytics tracking failed:", error);
+    }
 
     // Open WhatsApp
-    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+    window.open(
+      whatsappURL,
+      "_blank",
+      "noopener,noreferrer"
+    );
 
-    closeSiyaPopup("whatsapp_click");
+    // Close popup after enquiry click
+    if (typeof closeSiyaPopup === "function") {
+      closeSiyaPopup("whatsapp_click");
+    }
 
   });
+
+} else {
+  console.warn(
+    "SIYA Popup: WhatsApp button or course dropdown not found."
+  );
 }
-    </script>
-    
-<!-- SIYA SKILL ACADEMY POPUP -->
-<div id="academy-popup" class="academy-popup-overlay">
-  <div class="academy-popup">
 
-    <button class="popup-close" id="popup-close">&times;</button>
-
-    <span class="popup-badge">ADMISSIONS OPEN</span>
-
-    <h2>Siya Skill Academy</h2>
-
-    <p class="popup-tagline">
-      Learn a Skill. Build Your Future.
-    </p>
-
-    <div class="popup-courses">
-      <div>💃 Dance Classes</div>
-      <div>🧵 Tailoring Classes</div>
-      <div>💄 Beauty Parlour Courses</div>
-      <div>📚 Tuition Classes</div>
-    </div>
-
-    <p class="popup-message">
-      Admissions are open! Join our academy and start learning today.
-    </p>
-
-    <a
-      href="https://wa.me/919058684036"
-      target="_blank"
-      class="popup-whatsapp"
-    >
-      Enquire on WhatsApp
-    </a>
-
-    <button id="popup-later" class="popup-later">
-      Maybe Later
-    </button>
-
-  </div>
-</div>
-    
-<!-- ===== SIYA SKILL ACADEMY SMART POPUP ===== -->
+<!-- ==========================================
+     SIYA SKILL ACADEMY SMART ADMISSION POPUP
+========================================== -->
 
 <div id="siya-popup-overlay" class="siya-popup-overlay" aria-hidden="true">
 
-  <div class="siya-popup" role="dialog" aria-modal="true">
+  <div class="siya-popup" role="dialog" aria-modal="true" aria-labelledby="siya-popup-title">
 
-    <button type="button"
+    <!-- Close Button -->
+    <button
+      type="button"
       id="siya-popup-close"
       class="siya-popup-close"
       aria-label="Close popup">
       &times;
     </button>
 
-    <!-- Official Academy Logo -->
+    <!-- Academy Logo -->
     <div class="siya-popup-logo">
       <img
-        src="/assets/siya-logo.jpeg"
+        src="./siya_skill_academy_logo.jpeg"
         alt="SIYA Skill Academy Logo"
       >
     </div>
 
-    <span class="siya-popup-badge">ADMISSIONS OPEN</span>
+    <!-- Admission Badge -->
+    <span class="siya-popup-badge">
+      ADMISSIONS OPEN
+    </span>
 
-    <h2>Start Your Learning Journey!</h2>
+    <!-- Heading -->
+    <h2 id="siya-popup-title">
+      Start Your Learning Journey!
+    </h2>
 
+    <!-- Academy Name -->
     <p class="siya-popup-subtitle">
       <strong>SIYA Skill Academy</strong><br>
       By Gejwaal Group
     </p>
 
+    <!-- Tagline -->
     <p class="siya-popup-tagline">
       Seekho, Sikhao, Kamaao
     </p>
 
-    <label for="siya-popup-course" class="siya-popup-label">
+    <!-- Course Selection -->
+    <label
+      for="siya-popup-course"
+      class="siya-popup-label">
       Select Your Course
     </label>
 
-    <select id="siya-popup-course" class="siya-popup-select">
+    <select
+      id="siya-popup-course"
+      class="siya-popup-select">
+
       <option value="">Choose a course</option>
       <option value="Dance Classes">Dance Classes</option>
       <option value="Tailoring Classes">Tailoring Classes</option>
@@ -2381,13 +2381,16 @@ if (siyaWhatsApp) {
       </option>
       <option value="Tuition Classes">Tuition Classes</option>
       <option value="Other Courses">Other Courses</option>
+
     </select>
 
+    <!-- Popup Message -->
     <p class="siya-popup-message">
       Learn new skills, build confidence and create a brighter future.
       Enquire today about courses and upcoming batches.
     </p>
 
+    <!-- WhatsApp Enquiry -->
     <button
       type="button"
       id="siya-popup-whatsapp"
@@ -2395,6 +2398,7 @@ if (siyaWhatsApp) {
       Enquire on WhatsApp
     </button>
 
+    <!-- Later Button -->
     <button
       type="button"
       id="siya-popup-later"
@@ -2402,11 +2406,14 @@ if (siyaWhatsApp) {
       Maybe Later
     </button>
 
+    <!-- Footer -->
     <div class="siya-popup-footer">
       SIYA Skill Academy · Gejwaal Group
     </div>
 
   </div>
 </div>
+
 </body>
 </html>
+
