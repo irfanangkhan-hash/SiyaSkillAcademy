@@ -979,6 +979,224 @@
     font-size: 12px;
   }
 }
+        
+/* =========================================
+   SIYA SKILL ACADEMY ADMISSION POPUP
+========================================= */
+
+.siya-popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  background: rgba(2, 8, 24, 0.78);
+  backdrop-filter: blur(5px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: 0.3s ease;
+}
+
+.siya-popup-overlay.siya-popup-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.siya-popup {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 30px 24px 22px;
+  text-align: center;
+  color: #ffffff;
+  background: linear-gradient(145deg, #071a35, #15345b);
+  border: 1px solid #d4af37;
+  border-radius: 22px;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45);
+  transform: translateY(20px) scale(0.96);
+  transition: transform 0.35s ease;
+}
+
+.siya-popup-active .siya-popup {
+  transform: translateY(0) scale(1);
+}
+
+/* Close button */
+.siya-popup-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.1);
+  color: #ffffff;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+/* Academy Logo */
+.siya-popup-logo {
+  margin-bottom: 12px;
+}
+
+.siya-popup-logo img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+/* Admission Badge */
+.siya-popup-badge {
+  display: inline-block;
+  padding: 7px 15px;
+  border-radius: 30px;
+  background: #d4af37;
+  color: #071a35;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+/* Popup Heading */
+.siya-popup h2 {
+  margin: 16px 0 8px;
+  color: #f3d779;
+  font-family: "Playfair Display", serif;
+  font-size: 27px;
+  line-height: 1.3;
+}
+
+.siya-popup-subtitle {
+  margin: 0;
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+.siya-popup-tagline {
+  margin: 8px 0 20px;
+  color: #e5c76b;
+  font-style: italic;
+}
+
+/* Course Dropdown */
+.siya-popup-label {
+  display: block;
+  text-align: left;
+  margin-bottom: 8px;
+  color: #f3d779;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.siya-popup-select {
+  width: 100%;
+  padding: 13px;
+  min-height: 48px;
+  border: 1px solid #d4af37;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #071a35;
+  font-size: 14px;
+  outline: none;
+}
+
+/* Message */
+.siya-popup-message {
+  margin: 17px 0;
+  color: #e2e8f0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* WhatsApp Button */
+.siya-popup-whatsapp {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: #25d366;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.siya-popup-whatsapp:hover {
+  background: #1eae55;
+  transform: translateY(-2px);
+}
+
+/* Maybe Later */
+.siya-popup-later {
+  margin-top: 12px;
+  padding: 10px 18px;
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.siya-popup-later:hover {
+  color: #f3d779;
+}
+
+/* Footer */
+.siya-popup-footer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  color: #aebbd0;
+  font-size: 11px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+  .siya-popup-overlay {
+    padding: 10px;
+  }
+
+  .siya-popup {
+    padding: 24px 17px 20px;
+    max-height: 88vh;
+    border-radius: 18px;
+  }
+
+  .siya-popup-logo img {
+    width: 82px;
+    height: 82px;
+  }
+
+  .siya-popup h2 {
+    font-size: 23px;
+  }
+
+  .siya-popup-message {
+    font-size: 12px;
+  }
+
+  .siya-popup-whatsapp {
+    font-size: 14px;
+    padding: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .siya-popup-overlay,
+  .siya-popup {
+    transition: none;
+  }
+}
     </style>
 </head>
 
@@ -1886,6 +2104,194 @@ document.addEventListener("keydown", function (event) {
     closeAcademyPopup();
   }
 });
+        
+<script>
+/* =========================================
+   SIYA SKILL ACADEMY SMART POPUP
+========================================= */
+
+// Apna actual WhatsApp number country code ke saath
+// bina +, space ya dash ke enter karein.
+const SIYA_WHATSAPP_NUMBER = "91XXXXXXXXXX";
+
+const SIYA_POPUP_DELAY = 6000;
+
+const SIYA_POPUP_SHOWN_KEY = "siyaPopupShown";
+const SIYA_POPUP_DISMISSED_KEY = "siyaPopupDismissed";
+
+// Popup elements
+const siyaOverlay = document.getElementById("siya-popup-overlay");
+const siyaClose = document.getElementById("siya-popup-close");
+const siyaLater = document.getElementById("siya-popup-later");
+const siyaCourse = document.getElementById("siya-popup-course");
+const siyaWhatsApp = document.getElementById("siya-popup-whatsapp");
+
+// Analytics tracking function
+function trackSiyaPopup(eventName, eventData = {}) {
+
+  // Google Analytics 4, if installed
+  if (typeof window.gtag === "function") {
+    window.gtag("event", eventName, {
+      event_category: "SIYA Admission Popup",
+      ...eventData
+    });
+  }
+
+  // Custom event support for other analytics
+  window.dispatchEvent(
+    new CustomEvent("siya_popup_event", {
+      detail: {
+        event: eventName,
+        ...eventData
+      }
+    })
+  );
+}
+
+// Show popup
+function showSiyaPopup() {
+
+  if (!siyaOverlay) return;
+
+  if (sessionStorage.getItem(SIYA_POPUP_DISMISSED_KEY)) {
+    return;
+  }
+
+  if (sessionStorage.getItem(SIYA_POPUP_SHOWN_KEY)) {
+    return;
+  }
+
+  siyaOverlay.classList.add("siya-popup-active");
+  siyaOverlay.setAttribute("aria-hidden", "false");
+
+  sessionStorage.setItem(SIYA_POPUP_SHOWN_KEY, "true");
+
+  trackSiyaPopup("siya_popup_view", {
+    popup_name: "SIYA Smart Admission Popup"
+  });
+}
+
+// Close popup
+function closeSiyaPopup(reason = "close_button") {
+
+  if (!siyaOverlay) return;
+
+  siyaOverlay.classList.remove("siya-popup-active");
+  siyaOverlay.setAttribute("aria-hidden", "true");
+
+  // Do not show again during this browser session
+  sessionStorage.setItem(SIYA_POPUP_DISMISSED_KEY, "true");
+
+  trackSiyaPopup("siya_popup_close", {
+    popup_name: "SIYA Smart Admission Popup",
+    close_reason: reason
+  });
+}
+
+// Display popup after 6 seconds
+window.addEventListener("load", function () {
+
+  if (
+    !sessionStorage.getItem(SIYA_POPUP_SHOWN_KEY) &&
+    !sessionStorage.getItem(SIYA_POPUP_DISMISSED_KEY)
+  ) {
+    setTimeout(showSiyaPopup, SIYA_POPUP_DELAY);
+  }
+
+});
+
+// Close button
+if (siyaClose) {
+  siyaClose.addEventListener("click", function () {
+    closeSiyaPopup("close_button");
+  });
+}
+
+// Maybe Later button
+if (siyaLater) {
+  siyaLater.addEventListener("click", function () {
+    closeSiyaPopup("maybe_later");
+  });
+}
+
+// Close by clicking outside popup
+if (siyaOverlay) {
+  siyaOverlay.addEventListener("click", function (event) {
+
+    if (event.target === siyaOverlay) {
+      closeSiyaPopup("outside_click");
+    }
+
+  });
+}
+
+// Close with Escape key
+document.addEventListener("keydown", function (event) {
+
+  if (
+    event.key === "Escape" &&
+    siyaOverlay &&
+    siyaOverlay.classList.contains("siya-popup-active")
+  ) {
+    closeSiyaPopup("escape_key");
+  }
+
+});
+
+// Course selection tracking
+if (siyaCourse) {
+  siyaCourse.addEventListener("change", function () {
+
+    trackSiyaPopup("siya_popup_course_select", {
+      selected_course: siyaCourse.value
+    });
+
+  });
+}
+
+// WhatsApp enquiry
+if (siyaWhatsApp) {
+
+  siyaWhatsApp.addEventListener("click", function () {
+
+    const selectedCourse = siyaCourse.value;
+
+    // Require course selection
+    if (!selectedCourse) {
+      alert("Please select a course first.");
+      siyaCourse.focus();
+      return;
+    }
+
+    // Academy WhatsApp Number
+    const SIYA_WHATSAPP_NUMBER = "919058684036";
+
+    // Pre-filled enquiry message
+    const message =
+      "Hello SIYA Skill Academy!\n\n" +
+      "I am interested in admission/enquiry.\n" +
+      "Course: " + selectedCourse + "\n\n" +
+      "Please share course details, fees and upcoming batch information.\n\n" +
+      "Thank you.";
+
+    const whatsappURL =
+      "https://wa.me/" +
+      SIYA_WHATSAPP_NUMBER +
+      "?text=" +
+      encodeURIComponent(message);
+
+    // Track WhatsApp enquiry click
+    trackSiyaPopup("siya_popup_whatsapp_click", {
+      selected_course: selectedCourse
+    });
+
+    // Open WhatsApp
+    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+
+    closeSiyaPopup("whatsapp_click");
+
+  });
+}
     </script>
     
 <!-- SIYA SKILL ACADEMY POPUP -->
@@ -1924,6 +2330,81 @@ document.addEventListener("keydown", function (event) {
     <button id="popup-later" class="popup-later">
       Maybe Later
     </button>
+
+  </div>
+</div>
+    
+<!-- ===== SIYA SKILL ACADEMY SMART POPUP ===== -->
+
+<div id="siya-popup-overlay" class="siya-popup-overlay" aria-hidden="true">
+
+  <div class="siya-popup" role="dialog" aria-modal="true">
+
+    <button type="button"
+      id="siya-popup-close"
+      class="siya-popup-close"
+      aria-label="Close popup">
+      &times;
+    </button>
+
+    <!-- Official Academy Logo -->
+    <div class="siya-popup-logo">
+      <img
+        src="/assets/siya-logo.jpeg"
+        alt="SIYA Skill Academy Logo"
+      >
+    </div>
+
+    <span class="siya-popup-badge">ADMISSIONS OPEN</span>
+
+    <h2>Start Your Learning Journey!</h2>
+
+    <p class="siya-popup-subtitle">
+      <strong>SIYA Skill Academy</strong><br>
+      By Gejwaal Group
+    </p>
+
+    <p class="siya-popup-tagline">
+      Seekho, Sikhao, Kamaao
+    </p>
+
+    <label for="siya-popup-course" class="siya-popup-label">
+      Select Your Course
+    </label>
+
+    <select id="siya-popup-course" class="siya-popup-select">
+      <option value="">Choose a course</option>
+      <option value="Dance Classes">Dance Classes</option>
+      <option value="Tailoring Classes">Tailoring Classes</option>
+      <option value="Beauty Parlour / Beauty Courses">
+        Beauty Parlour / Beauty Courses
+      </option>
+      <option value="Tuition Classes">Tuition Classes</option>
+      <option value="Other Courses">Other Courses</option>
+    </select>
+
+    <p class="siya-popup-message">
+      Learn new skills, build confidence and create a brighter future.
+      Enquire today about courses and upcoming batches.
+    </p>
+
+    <button
+      type="button"
+      id="siya-popup-whatsapp"
+      class="siya-popup-whatsapp">
+      Enquire on WhatsApp
+    </button>
+
+    <button
+      type="button"
+      id="siya-popup-later"
+      class="siya-popup-later">
+      Maybe Later
+    </button>
+
+    <div class="siya-popup-footer">
+      SIYA Skill Academy · Gejwaal Group
+    </div>
 
   </div>
 </div>
