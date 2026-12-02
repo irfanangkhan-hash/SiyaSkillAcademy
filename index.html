@@ -214,6 +214,121 @@ img{max-width:100%}
  .siya-popup-whatsapp{font-size:14px;padding:14px}
 }
 @media(prefers-reduced-motion:reduce){.siya-popup-overlay,.siya-popup{transition:none}}
+ 
+/* =========================================
+   SIYA SKILL ACADEMY VIDEO POPUP CSS
+========================================= */
+
+.video-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(2, 10, 25, .88);
+    backdrop-filter: blur(7px);
+}
+
+.video-modal.active {
+    display: flex;
+}
+
+.video-modal-content {
+    position: relative;
+    width: min(850px, 100%);
+    padding: 15px;
+    border: 1px solid rgba(244, 202, 99, .5);
+    border-radius: 14px;
+    background: #071a35;
+    box-shadow: 0 20px 70px rgba(0,0,0,.5);
+    animation: videoPopupIn .3s ease;
+}
+
+@keyframes videoPopupIn {
+    from {
+        opacity: 0;
+        transform: scale(.90);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.video-close {
+    position: absolute;
+    top: -18px;
+    right: -18px;
+    z-index: 5;
+    width: 42px;
+    height: 42px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    color: #071a35;
+    background: #f4ca63;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 9px;
+    background: #000;
+}
+
+.video-container iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.video-caption {
+    padding: 18px 10px 8px;
+    color: white;
+    text-align: center;
+}
+
+.video-caption h3 {
+    color: #f4ca63;
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.video-caption p {
+    color: #dce5f2;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+
+    .video-modal {
+        padding: 15px;
+    }
+
+    .video-modal-content {
+        padding: 9px;
+    }
+
+    .video-close {
+        top: -15px;
+        right: -10px;
+        width: 36px;
+        height: 36px;
+        font-size: 24px;
+    }
+
+    .video-caption h3 {
+        font-size: 17px;
+    }
+}
 </style>
 </head>
 <body>
@@ -245,7 +360,11 @@ img{max-width:100%}
       <span class="hero-tag">WELCOME TO SIYA SKILL ACADEMY</span>
       <h1><span>Build Your Skills.</span> Shape Your Future.</h1>
       <p>Learn Today, Lead Tomorrow. Start Your Journey Towards a Successful Career With Us.</p>
-      <div class="hero-btns"><a href="#courses" class="btn btn-primary">Explore Courses</a><a href="#contact" class="btn btn-outline">Contact Us</a></div>
+      <div class="hero-btns"><a href="#courses" class="btn btn-primary">Explore Courses</a><a href="#contact" class="btn btn-outline">Contact Us</a>
+<button type="button" class="btn video-popup-open" id="openVideoPopup">
+    ▶ Watch Our Video
+</button>
+      </div>
     </div>
   </div>
   <div class="slide">
@@ -441,6 +560,42 @@ img{max-width:100%}
 
 <!-- FLOATING WHATSAPP -->
 <a class="whatsapp-float" href="https://wa.me/919058684036" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">☏</a>
+
+<!-- =========================================
+     SIYA SKILL ACADEMY VIDEO POPUP
+========================================= -->
+
+<div class="video-modal" id="videoModal" aria-hidden="true">
+
+    <div class="video-modal-content">
+
+        <button type="button"
+                class="video-close"
+                id="closeVideoPopup"
+                aria-label="Close Video">
+            &times;
+        </button>
+
+        <div class="video-container">
+
+            <iframe
+                id="academyVideo"
+                src=""
+                title="SIYA Skill Academy Introduction Video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+            </iframe>
+
+        </div>
+
+        <div class="video-caption">
+            <h3>Welcome to SIYA Skill Academy</h3>
+            <p>Learn • Develop Skills • Build Your Future</p>
+        </div>
+
+    </div>
+
+</div>
 
     <!-- COMPLETE WEBSITE JAVASCRIPT -->
 <script>
@@ -780,7 +935,32 @@ document.addEventListener("DOMContentLoaded", function () {
     </div>
   </div>
 </div>
+<!-- SIYA VIDEO POPUP HTML -->
+<div class="video-modal" id="videoModal" aria-hidden="true">
 
+    <div class="video-modal-content">
+
+        <button type="button"
+                class="video-close"
+                id="closeVideoPopup">&times;</button>
+
+        <div class="video-container">
+            <iframe
+                id="academyVideo"
+                src=""
+                title="SIYA Skill Academy Introduction Video"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <div class="video-caption">
+            <h3>Welcome to SIYA Skill Academy</h3>
+            <p>Learn • Develop Skills • Build Your Future</p>
+        </div>
+
+    </div>
+</div>
 <!-- POPUP JAVASCRIPT -->
 <script>
 (function () {
@@ -964,6 +1144,72 @@ document.addEventListener("DOMContentLoaded", function () {
     initPopup();
   }
 })();
+ 
+/* =========================================
+   SIYA SKILL ACADEMY VIDEO POPUP
+========================================= */
+
+const videoModal = document.getElementById("videoModal");
+const openVideoBtn = document.getElementById("openVideoPopup");
+const closeVideoBtn = document.getElementById("closeVideoPopup");
+const academyVideo = document.getElementById("academyVideo");
+
+// Replace VIDEO_ID with your YouTube video ID
+const videoURL = "https://www.youtube.com/embed/VIDEO_ID?autoplay=1&rel=0";
+
+function openAcademyVideo() {
+
+    if (!videoModal || !academyVideo) return;
+
+    academyVideo.src = videoURL;
+
+    videoModal.classList.add("active");
+    videoModal.setAttribute("aria-hidden", "false");
+
+    document.body.style.overflow = "hidden";
+}
+
+function closeAcademyVideo() {
+
+    if (!videoModal || !academyVideo) return;
+
+    videoModal.classList.remove("active");
+    videoModal.setAttribute("aria-hidden", "true");
+
+    // Stop video when popup closes
+    academyVideo.src = "";
+
+    document.body.style.overflow = "";
+}
+
+if (openVideoBtn) {
+    openVideoBtn.addEventListener("click", openAcademyVideo);
+}
+
+if (closeVideoBtn) {
+    closeVideoBtn.addEventListener("click", closeAcademyVideo);
+}
+
+if (videoModal) {
+
+    videoModal.addEventListener("click", function(event) {
+
+        if (event.target === videoModal) {
+            closeAcademyVideo();
+        }
+
+    });
+}
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape" && videoModal &&
+        videoModal.classList.contains("active")) {
+
+        closeAcademyVideo();
+    }
+
+});
 </script>
 
 </body>
