@@ -1,1215 +1,4611 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071a35">
-<meta name="application-name" content="SIYA Skill Academy">
-<meta name="description" content="SIYA Skill Academy by Gejwaal Group - Learn practical skills, develop your career and build a brighter future. Dance Classes, Tailoring, Beauty Courses and Tuition Classes.">
-<meta name="keywords" content="SIYA Skill Academy, Gejwaal Group, Dance Classes, Tailoring Classes, Beauty Parlour Courses, Tuition Classes, Skill Training">
-<meta name="author" content="SIYA Skill Academy - Gejwaal Group">
-<meta name="google-site-verification" content="MC0rLhlI1vwEDL6YvMCkfhjes___CF1Dx4r5N-3Rx5g">
+
 <title>SIYA Skill Academy | By Gejwaal Group</title>
+
+<meta name="description" content="SIYA Skill Academy - Seekho, Sikhao aur Kamao. Bridal Makeup, Mehndi, Dance, Tailoring and Teacher Training.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
-<meta property="og:title" content="SIYA Skill Academy | By Gejwaal Group">
-<meta property="og:description" content="Seekho, Sikhao, Kamaao - SIYA Skill Academy by Gejwaal Group. Learn Dance, Tailoring, Beauty Skills and Tuition.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="/web-app-manifest-512x512.png">
-<meta property="og:site_name" content="SIYA Skill Academy">
-<script type="application/ld+json">
-{
- "@context":"https://schema.org",
- "@type":"EducationalOrganization",
- "name":"SIYA Skill Academy",
- "alternateName":"SIYA Skill Academy by Gejwaal Group",
- "description":"SIYA Skill Academy by Gejwaal Group. Seekho, Sikhao, Kamaao. Dance, Tailoring, Beauty and Tuition classes.",
- "url":"https://siyaskillacademy.vercel.app/",
- "logo":"https://siyaskillacademy.vercel.app/web-app-manifest-512x512.png",
- "image":"https://siyaskillacademy.vercel.app/web-app-manifest-512x512.png"
-}
-</script>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--navy:#071a35;--navy-light:#102b50;--gold:#f4ca63;--white:#fff;--light:#f4f7fb;--text:#536174}
-html{scroll-behavior:smooth;scroll-padding-top:85px}
-body{font-family:"DM Sans",sans-serif;color:var(--navy);background:#fff;overflow-x:hidden}
-a{text-decoration:none}
-button,input,select,textarea{font:inherit}
-img{max-width:100%}
-.container{width:min(1180px,90%);margin:auto}
-.section{padding:85px 0}
-.section-title{text-align:center;margin-bottom:45px}
-.section-title span{color:#bd8b22;font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
-.section-title h2{margin-top:12px;font-family:"Playfair Display",serif;font-size:clamp(30px,4vw,44px);color:var(--navy)}
-.section-title p{max-width:650px;margin:14px auto 0;color:var(--text);line-height:1.8}
+
+/* ==================================================
+   SIYA SKILL ACADEMY
+   PROFESSIONAL WEBSITE DESIGN
+   BY GEJWAAL GROUP
+================================================== */
+
+:root {
+    --navy: #071a35;
+    --navy-light: #102b50;
+    --gold: #e5b94f;
+    --gold-light: #fff3cf;
+    --white: #ffffff;
+    --light: #f5f7fb;
+    --text: #263449;
+    --muted: #718096;
+    --green: #16a34a;
+    --border: #e5eaf1;
+    --shadow: 0 10px 35px rgba(7,26,53,.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    overflow-x: hidden;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    width: 92%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+section {
+    padding: 85px 0;
+}
+
+/* TOP BAR */
+
+.top-bar {
+    background: var(--navy);
+    color: white;
+    padding: 10px 0;
+    font-size: 12px;
+}
+
+.top-bar-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
 
 /* HEADER */
-.site-header{position:sticky;top:0;z-index:1000;background:#fff;box-shadow:0 3px 20px rgba(0,0,0,.08)}
-.navbar{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:12px;color:var(--navy);font-weight:800;font-size:20px}
-.brand img{width:58px;height:58px;object-fit:contain}
-.brand small{display:block;color:#b18429;font-size:10px;letter-spacing:2px}
-.nav-menu{display:flex;align-items:center;gap:25px}
-.nav-menu a{color:var(--navy);font-size:13px;font-weight:700;transition:.25s}
-.nav-menu a:hover{color:#bd8b22}
-.nav-menu .nav-cta{padding:12px 19px;border-radius:5px;background:var(--gold)}
-.menu-toggle{display:none;width:42px;height:42px;border:0;border-radius:5px;background:var(--navy);color:white;font-size:23px;cursor:pointer}
 
-/* HERO SLIDER */
-.hero-slider{position:relative;isolation:isolate;width:100%;height:700px;min-height:580px;overflow:hidden;background:var(--navy)}
-.hero-slider .slide{position:absolute;inset:0;display:flex;align-items:center;opacity:0;visibility:hidden;pointer-events:none;z-index:0;transition:opacity .7s ease,visibility .7s ease}
-.hero-slider .slide.active{opacity:1;visibility:visible;pointer-events:auto;z-index:2}
-.hero-slider .slide>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
-.hero-slider .overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(5,19,42,.96),rgba(5,19,42,.78) 55%,rgba(5,19,42,.30))}
-.hero-slider .hero-content{position:relative;z-index:3;width:min(760px,82%);margin-left:max(8%,calc((100% - 1180px)/2));padding:65px 0 110px;color:#fff}
-.hero-tag{display:inline-block;margin-bottom:20px;color:var(--gold);font-size:13px;font-weight:800;letter-spacing:3px}
-.hero-content h1{margin-bottom:22px;color:white;font-family:"Playfair Display",serif;font-size:clamp(38px,5.5vw,72px);line-height:1.12}
-.hero-content h1 span{color:var(--gold)}
-.hero-content p{max-width:620px;margin-bottom:28px;color:#e0e8f3;font-size:17px;line-height:1.8}
-.hero-btns{display:flex;flex-wrap:wrap;gap:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:49px;padding:12px 24px;border-radius:6px;font-size:14px;font-weight:800;cursor:pointer;transition:.25s}
-.btn-primary{color:var(--navy);background:var(--gold);border:2px solid var(--gold)}
-.btn-outline{color:white;background:transparent;border:2px solid white}
-.btn:hover{transform:translateY(-3px)}
-.hero-arrow{position:absolute;top:50%;z-index:10;display:grid;place-items:center;width:48px;height:48px;transform:translateY(-50%);border:1px solid rgba(255,255,255,.7);border-radius:50%;color:white;background:rgba(5,19,42,.7);font-size:22px;cursor:pointer}
-.hero-arrow:hover{color:var(--navy);background:var(--gold)}
-.hero-prev{left:22px}.hero-next{right:22px}
-.hero-dots{position:absolute;left:50%;bottom:65px;z-index:11;display:flex;gap:9px;transform:translateX(-50%)}
-.hero-dots button{width:11px;height:11px;padding:0;border:0;border-radius:20px;background:rgba(255,255,255,.65);cursor:pointer}
-.hero-dots button.active{width:29px;background:var(--gold)}
-.hero-bottom-label{position:absolute;right:0;bottom:0;left:0;z-index:5;padding:18px 7%;border-top:1px solid rgba(255,255,255,.2);color:white;font-size:10px;font-weight:800;letter-spacing:1.5px}
-
-/* COURSES */
-.courses-section{background:var(--light)}
-.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
-.course-card{overflow:hidden;border-radius:12px;background:white;box-shadow:0 8px 28px rgba(7,26,53,.08);transition:.3s}
-.course-card:hover{transform:translateY(-7px)}
-.course-card img{display:block;width:100%;height:210px;object-fit:cover}
-.course-info{padding:23px}
-.course-info h3{margin-bottom:10px;font-size:20px}
-.course-info p{color:var(--text);font-size:14px;line-height:1.7}
-.course-info a{display:inline-block;margin-top:17px;color:#a97818;font-weight:800;font-size:13px}
-
-/* ABOUT */
-.about-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:50px}
-.about-image img{width:100%;min-height:350px;object-fit:cover;border-radius:12px}
-.about-content span{color:#b18429;font-weight:800;font-size:13px;letter-spacing:2px}
-.about-content h2{margin:14px 0;font-family:"Playfair Display",serif;font-size:38px}
-.about-content p{margin-bottom:15px;color:var(--text);line-height:1.9}
-
-/* WHY US */
-.why-section{color:white;background:var(--navy)}
-.why-section .section-title h2{color:white}
-.why-section .section-title p{color:#d2dceb}
-.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.why-card{padding:28px;border:1px solid rgba(255,255,255,.15);border-radius:10px;background:rgba(255,255,255,.06)}
-.why-card .number{color:var(--gold);font-size:30px;font-weight:800}
-.why-card h3{margin:12px 0;color:white}
-.why-card p{color:#d2dceb;font-size:14px;line-height:1.8}
-
-/* FORMS */
-.forms-section{background:var(--light)}
-.forms-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.form-card{padding:30px;border-radius:12px;background:white;box-shadow:0 8px 28px rgba(7,26,53,.07)}
-.form-card h3{margin-bottom:10px;font-size:23px}
-.form-card>p{margin-bottom:22px;color:var(--text);font-size:14px}
-.form-group{margin-bottom:15px}
-.form-group label{display:block;margin-bottom:7px;font-size:13px;font-weight:700}
-.form-group input,.form-group select,.form-group textarea{width:100%;padding:13px;border:1px solid #dce2eb;border-radius:6px;outline:none;background:#fff}
-.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:#b18429}
-.form-group textarea{min-height:100px;resize:vertical}
-.form-submit{width:100%;border:0}
-
-/* CONTACT */
-.contact-section{text-align:center;color:white;background:linear-gradient(120deg,#071a35,#163c67)}
-.contact-section h2{margin-bottom:15px;font-family:"Playfair Display",serif;font-size:38px}
-.contact-section p{margin-bottom:25px;color:#e0e8f3;line-height:1.8}
-.contact-details{margin:20px 0;line-height:2}
-
-/* FOOTER */
-.site-footer{padding:25px 0;color:#d2dceb;text-align:center;background:#041124;font-size:13px}
-.site-footer strong{color:var(--gold)}
-
-/* FLOATING WHATSAPP */
-.whatsapp-float{position:fixed;right:20px;bottom:20px;z-index:1200;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;color:white;background:#20bd5a;font-size:27px;box-shadow:0 5px 20px rgba(0,0,0,.2)}
-
-/* RESPONSIVE */
-@media(max-width:900px){
- .nav-menu{gap:13px}
- .nav-menu a{font-size:12px}
- .course-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:768px){
- .navbar{min-height:72px}
- .menu-toggle{display:block}
- .nav-menu{position:absolute;top:72px;right:0;left:0;display:none;flex-direction:column;align-items:stretch;gap:0;padding:12px 5% 20px;background:white;box-shadow:0 10px 20px rgba(0,0,0,.1)}
- .nav-menu.active{display:flex}
- .nav-menu a{padding:13px 5px;font-size:14px}
- .hero-slider{height:680px;min-height:600px}
- .hero-content{width:80%!important;margin-left:10%!important}
- .hero-content h1{font-size:clamp(35px,7vw,54px)}
- .hero-arrow{width:38px;height:38px}
- .about-grid,.forms-grid{grid-template-columns:1fr}
- .why-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:480px){
- .brand{font-size:16px}
- .brand img{width:48px;height:48px}
- .hero-slider{height:650px;min-height:570px}
- .hero-content{width:78%!important;margin-left:11%!important;padding-bottom:110px}
- .hero-content h1{font-size:36px}
- .hero-content p{font-size:14px}
- .hero-tag{font-size:10px;letter-spacing:2px}
- .hero-btns{gap:9px}
- .btn{min-height:44px;padding:10px 15px;font-size:12px}
- .hero-arrow{top:auto;bottom:95px;width:34px;height:34px;transform:none;font-size:17px}
- .hero-prev{left:9px}.hero-next{right:9px}
- .hero-dots{bottom:65px}
- .hero-bottom-label{padding:12px 4%;font-size:8px;letter-spacing:.5px}
- .course-grid,.why-grid{grid-template-columns:1fr}
- .section{padding:60px 0}
- .about-content h2,.contact-section h2{font-size:30px}
- .form-card{padding:22px}
-}
-@media(prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}
- .hero-slider .slide{transition:none}
+.main-header {
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 3px 18px rgba(0,0,0,.07);
 }
 
-/* SIYA ADMISSION POPUP */
-.siya-popup-overlay{position:fixed;inset:0;z-index:999999;display:flex;justify-content:center;align-items:center;padding:15px;background:rgba(2,8,24,.78);backdrop-filter:blur(5px);opacity:0;visibility:hidden;pointer-events:none;transition:.3s ease}
-.siya-popup-overlay.siya-popup-active{opacity:1;visibility:visible;pointer-events:auto}
-.siya-popup{position:relative;width:100%;max-width:430px;max-height:90vh;overflow-y:auto;padding:30px 24px 22px;text-align:center;color:#fff;background:linear-gradient(145deg,#071a35,#15345b);border:1px solid #d4af37;border-radius:22px;box-shadow:0 25px 70px rgba(0,0,0,.45);transform:translateY(20px) scale(.96);transition:transform .35s ease}
-.siya-popup-active .siya-popup{transform:translateY(0) scale(1)}
-.siya-popup-close{position:absolute;top:10px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:27px;cursor:pointer}
-.siya-popup-logo{margin-bottom:12px}
-.siya-popup-logo img{width:100px;height:100px;object-fit:contain;border-radius:12px}
-.siya-popup-badge{display:inline-block;padding:7px 15px;border-radius:30px;background:#d4af37;color:#071a35;font-size:11px;font-weight:800;letter-spacing:1.2px}
-.siya-popup h2{margin:16px 0 8px;color:#f3d779;font-family:"Playfair Display",serif;font-size:27px;line-height:1.3}
-.siya-popup-subtitle{margin:0;line-height:1.7;font-size:15px}
-.siya-popup-tagline{margin:8px 0 20px;color:#e5c76b;font-style:italic}
-.siya-popup-label{display:block;text-align:left;margin-bottom:8px;color:#f3d779;font-size:13px;font-weight:700}
-.siya-popup-select{width:100%;padding:13px;min-height:48px;border:1px solid #d4af37;border-radius:10px;background:#fff;color:#071a35;font-size:14px;outline:none}
-.siya-popup-message{margin:17px 0;color:#e2e8f0;font-size:13px;line-height:1.7}
-.siya-popup-whatsapp{width:100%;padding:15px;border:none;border-radius:12px;background:#25d366;color:#fff;font-size:15px;font-weight:800;cursor:pointer;transition:.25s}
-.siya-popup-whatsapp:hover{background:#1eae55;transform:translateY(-2px)}
-.siya-popup-later{margin-top:12px;padding:10px 18px;border:none;background:transparent;color:#cbd5e1;cursor:pointer;font-size:13px}
-.siya-popup-later:hover{color:#f3d779}
-.siya-popup-footer{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15);color:#aebbd0;font-size:11px}
-@media(max-width:480px){
- .siya-popup-overlay{padding:10px}
- .siya-popup{padding:24px 17px 20px;max-height:88vh;border-radius:18px}
- .siya-popup-logo img{width:82px;height:82px}
- .siya-popup h2{font-size:23px}
- .siya-popup-message{font-size:12px}
- .siya-popup-whatsapp{font-size:14px;padding:14px}
-}
-@media(prefers-reduced-motion:reduce){.siya-popup-overlay,.siya-popup{transition:none}}
- 
-/* =========================================
-   SIYA SKILL ACADEMY VIDEO POPUP CSS
-========================================= */
-
-.video-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: rgba(2, 10, 25, .88);
-    backdrop-filter: blur(7px);
-}
-
-.video-modal.active {
+.navbar {
+    min-height: 85px;
     display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
 }
 
-.video-modal-content {
-    position: relative;
-    width: min(850px, 100%);
-    padding: 15px;
-    border: 1px solid rgba(244, 202, 99, .5);
-    border-radius: 14px;
-    background: #071a35;
-    box-shadow: 0 20px 70px rgba(0,0,0,.5);
-    animation: videoPopupIn .3s ease;
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 220px;
 }
 
-@keyframes videoPopupIn {
-    from {
-        opacity: 0;
-        transform: scale(.90);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
+.brand img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
 }
 
-.video-close {
-    position: absolute;
-    top: -18px;
-    right: -18px;
-    z-index: 5;
-    width: 42px;
-    height: 42px;
-    border: 2px solid #fff;
-    border-radius: 50%;
-    color: #071a35;
-    background: #f4ca63;
-    font-size: 28px;
-    line-height: 1;
+.brand-text h2 {
+    font-size: 19px;
+    color: var(--navy);
+    font-weight: 800;
+}
+
+.brand-text span {
+    color: #a77b20;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.nav-links a {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: #b88b2e;
+}
+
+.menu-toggle {
+    display: none;
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 15px;
+    font-size: 20px;
     cursor: pointer;
 }
 
-.video-container {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    border-radius: 9px;
-    background: #000;
+/* BUTTONS */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .3s;
 }
 
-.video-container iframe {
-    position: absolute;
-    inset: 0;
+.btn-gold {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.btn-gold:hover {
+    background: #f4d17b;
+    transform: translateY(-3px);
+}
+
+.btn-navy {
+    background: var(--navy);
+    color: white;
+}
+
+.btn-navy:hover {
+    background: #173c69;
+    transform: translateY(-3px);
+}
+
+.btn-green {
+    background: var(--green);
+    color: white;
+}
+
+.btn-outline {
+    border-color: white;
+    color: white;
+    background: transparent;
+}
+
+.btn-outline:hover {
+    background: white;
+    color: var(--navy);
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 610px;
+    display: flex;
+    align-items: center;
+    color: white;
+
+    background:
+        linear-gradient(90deg,
+        rgba(5,20,43,.96),
+        rgba(7,26,53,.78),
+        rgba(7,26,53,.35)),
+        url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=85&w=1800")
+        center/cover no-repeat;
+}
+
+.hero-content {
+    max-width: 760px;
+    padding: 85px 0;
+}
+
+.hero-tag {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: 800;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: 1.12;
+    margin: 22px 0;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    color: #e1e8f2;
+    line-height: 1.9;
+    font-size: 16px;
+    max-width: 650px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 13px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.hero-note {
+    margin-top: 25px;
+    color: #d6dfeb;
+    font-size: 12px;
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 45px;
+}
+
+.section-heading span {
+    color: #a77b20;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    color: var(--navy);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(29px, 4vw, 43px);
+    margin: 13px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* TRUST STRIP */
+
+.trust-strip {
+    background: var(--gold-light);
+    padding: 20px 0;
+}
+
+.trust-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    text-align: center;
+}
+
+.trust-item strong {
+    display: block;
+    color: var(--navy);
+    font-size: 15px;
+}
+
+.trust-item small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* COURSES */
+
+.courses-section {
+    background: var(--light);
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.course-card {
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: .3s;
+    border: 1px solid var(--border);
+}
+
+.course-card:hover {
+    transform: translateY(-8px);
+}
+
+.course-image {
+    height: 205px;
+    overflow: hidden;
+}
+
+.course-image img {
     width: 100%;
     height: 100%;
-    border: 0;
+    object-fit: cover;
+    transition: .4s;
 }
 
-.video-caption {
-    padding: 18px 10px 8px;
+.course-card:hover .course-image img {
+    transform: scale(1.06);
+}
+
+.course-content {
+    padding: 22px;
+}
+
+.course-content h3 {
+    color: var(--navy);
+    font-size: 17px;
+    margin-bottom: 11px;
+}
+
+.course-content p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.course-link {
+    display: inline-block;
+    margin-top: 16px;
+    color: #a77b20;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.about-image img {
+    width: 100%;
+    height: 410px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+.about-content h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--navy);
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+.about-content p {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.about-list {
+    list-style: none;
+    margin: 20px 0;
+}
+
+.about-list li {
+    margin: 13px 0;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.about-list li::before {
+    content: "✓";
+    color: var(--green);
+    font-weight: 900;
+    margin-right: 10px;
+}
+
+/* WHY CHOOSE US */
+
+.why-section {
+    background: var(--navy);
+    color: white;
+}
+
+.why-section .section-heading h2 {
+    color: white;
+}
+
+.why-section .section-heading p {
+    color: #d5dfec;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.why-card {
+    border: 1px solid rgba(255,255,255,.14);
+    background: rgba(255,255,255,.06);
+    padding: 27px;
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.why-card:hover {
+    background: rgba(255,255,255,.12);
+    transform: translateY(-5px);
+}
+
+.why-icon {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.why-card h3 {
+    color: var(--gold);
+    margin-bottom: 10px;
+    font-size: 17px;
+}
+
+.why-card p {
+    color: #d7e0ed;
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+/* SCHOOL AND GAON CENTRES */
+
+.centre-section {
+    background: var(--light);
+}
+
+.centre-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.centre-card {
+    background: white;
+    padding: 30px;
+    border-radius: 13px;
+    box-shadow: var(--shadow);
+    border-top: 4px solid var(--gold);
+}
+
+.centre-card h3 {
+    color: var(--navy);
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.centre-price {
+    font-size: 28px;
+    color: #a77b20;
+    font-weight: 800;
+    margin: 15px 0;
+}
+
+.centre-card p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+.partner {
+    margin-top: 28px;
+    background: var(--navy);
+    padding: 23px;
+    color: white;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.partner strong {
+    color: var(--gold);
+}
+
+/* ADMISSION SECTION */
+
+.admission-section {
+    background: white;
+}
+
+.admission-box {
+    background: linear-gradient(120deg, var(--navy), #193e6a);
+    border-radius: 16px;
+    padding: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    color: white;
+}
+
+.admission-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 33px;
+    margin-bottom: 12px;
+}
+
+.admission-box p {
+    color: #dce5f2;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* BOOKING / ENQUIRY */
+
+.booking-section {
+    background: var(--light);
+}
+
+.booking-box {
+    max-width: 900px;
+    margin: auto;
+    padding: 35px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 13px;
+    outline: none;
+    font-size: 13px;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(229,185,79,.15);
+}
+
+.form-group textarea {
+    min-height: 105px;
+    resize: vertical;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+/* CONTACT */
+
+.contact-section {
+    background: var(--navy);
     color: white;
     text-align: center;
 }
 
-.video-caption h3 {
-    color: #f4ca63;
-    font-size: 21px;
-    margin-bottom: 7px;
+.contact-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    margin-bottom: 18px;
 }
 
-.video-caption p {
-    color: #dce5f2;
-    font-size: 13px;
+.contact-section p {
+    color: #dbe5f1;
+    line-height: 2;
+    font-size: 14px;
 }
 
-@media (max-width: 600px) {
-
-    .video-modal {
-        padding: 15px;
-    }
-
-    .video-modal-content {
-        padding: 9px;
-    }
-
-    .video-close {
-        top: -15px;
-        right: -10px;
-        width: 36px;
-        height: 36px;
-        font-size: 24px;
-    }
-
-    .video-caption h3 {
-        font-size: 17px;
-    }
+.contact-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 25px;
 }
+
+/* FOOTER */
+
+.footer {
+    background: #041124;
+    color: #cbd5e1;
+    padding: 35px 0 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 35px;
+}
+
+.footer h3 {
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.footer p,
+.footer a {
+    font-size: 12px;
+    line-height: 2;
+    color: #cbd5e1;
+}
+
+.footer a:hover {
+    color: var(--gold);
+}
+
+.footer-bottom {
+    border-top: 1px solid #26364c;
+    margin-top: 25px;
+    padding-top: 18px;
+    text-align: center;
+    font-size: 11px;
+}
+
+/* WHATSAPP FLOAT BUTTON */
+
+.whatsapp-float {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    z-index: 1000;
+    width: 57px;
+    height: 57px;
+    border-radius: 50%;
+    background: #20bd5a;
+    color: white;
+    font-size: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,.25);
+}
+
+/* BACK TO TOP */
+
+.back-top {
+    position: fixed;
+    bottom: 90px;
+    right: 26px;
+    background: var(--navy);
+    color: white;
+    border: 0;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    cursor: pointer;
+    z-index: 900;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width:1000px) {
+
+    .course-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+}
+
+@media(max-width:750px) {
+
+    section {
+        padding: 60px 0;
+    }
+
+    .top-bar-content {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .navbar {
+        min-height: 75px;
+    }
+
+    .brand img {
+        width: 53px;
+        height: 53px;
+    }
+
+    .brand-text h2 {
+        font-size: 15px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        right: 0;
+        background: white;
+        padding: 15px 5%;
+        box-shadow: var(--shadow);
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 11px;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 550px;
+    }
+
+    .hero-content {
+        padding: 65px 0;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .trust-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .about-grid,
+    .centre-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .why-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .admission-box {
+        padding: 30px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+@media(max-width:500px) {
+
+    .course-grid,
+    .why-grid,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 37px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .section-heading h2 {
+        font-size: 29px;
+    }
+
+    .about-content h2 {
+        font-size: 30px;
+    }
+
+    .about-image img {
+        height: 270px;
+    }
+
+    .booking-box {
+        padding: 20px;
+    }
+
+    .admission-box h2 {
+        font-size: 27px;
+    }
+
+    .contact-section h2 {
+        font-size: 30px;
+    }
+
+}
+
+/* END OF PROFESSIONAL CSS */
+
 </style>
 </head>
+
 <body>
-    <!-- HEADER -->
-<header class="site-header">
-  <div class="container navbar">
-    <a href="#home" class="brand">
-      <img src="./siya_skill_academy_logo.jpeg" alt="SIYA Skill Academy Logo">
-      <span>SIYA SKILL ACADEMY<small>BY GEJWAAL GROUP</small></span>
-    </a>
-    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
-    <nav class="nav-menu" id="navMenu">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#courses">Courses</a>
-      <a href="#why-us">Why Us</a>
-      <a href="#teacherForm">Join as Teacher</a>
-      <a href="#studentForm">Student Enquiry</a>
-      <a href="#contact" class="nav-cta">Contact Us</a>
-    </nav>
-  </div>
+
+<!-- ==================================================
+     PUBLIC WEBSITE START
+================================================== -->
+
+<!-- TOP BAR -->
+
+<div class="top-bar">
+    <div class="container top-bar-content">
+        <span>Welcome to SIYA Skill Academy</span>
+        <span>Seekho • Sikhao • Kamaao | By Gejwaal Group</span>
+    </div>
+</div>
+
+<!-- HEADER -->
+
+<header class="main-header">
+
+    <div class="container navbar">
+
+        <a href="#home" class="brand">
+
+            <img
+                src="./siya_skill_academy_logo.jpeg"
+                alt="SIYA Skill Academy Logo"
+            >
+
+            <div class="brand-text">
+                <h2>SIYA SKILL ACADEMY</h2>
+                <span>BY GEJWAAL GROUP</span>
+            </div>
+
+        </a>
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Open navigation"
+        >
+            ☰
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+
+            <a href="#home">Home</a>
+            <a href="#courses">Courses</a>
+            <a href="#about">About Us</a>
+            <a href="#centres">Centres</a>
+            <a href="#admission">Admission</a>
+            <a href="#booking">Booking</a>
+            <a href="#contact">Contact</a>
+
+            <a href="#portal" class="btn btn-navy">
+                Portal Login
+            </a>
+
+        </nav>
+
+    </div>
+
 </header>
 
-<!-- HERO SLIDER: 10 SLIDES -->
-<section class="hero-slider" id="home">
-  <div class="slide active">
-    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1600&auto=format&fit=crop" alt="Students learning">
-    <div class="overlay"></div><div class="hero-content">
-      <span class="hero-tag">WELCOME TO SIYA SKILL ACADEMY</span>
-      <h1><span>Build Your Skills.</span> Shape Your Future.</h1>
-      <p>Learn Today, Lead Tomorrow. Start Your Journey Towards a Successful Career With Us.</p>
-      <div class="hero-btns"><a href="#courses" class="btn btn-primary">Explore Courses</a><a href="#contact" class="btn btn-outline">Contact Us</a>
-<button type="button" class="btn video-popup-open" id="openVideoPopup">
-    ▶ Watch Our Video
-</button>
-      </div>
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">
+                WELCOME TO SIYA SKILL ACADEMY
+            </span>
+
+            <h1>
+                Seekho, Sikhao
+                <span>Aur Kamaao.</span>
+            </h1>
+
+            <p>
+                A platform where skills meet opportunities.
+                Learn practical skills, develop confidence,
+                become independent and build a brighter future
+                with SIYA Skill Academy.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#courses" class="btn btn-gold">
+                    Explore Courses →
+                </a>
+
+                <a href="#admission" class="btn btn-outline">
+                    Join SIYA Academy
+                </a>
+
+                <a href="#booking" class="btn btn-green">
+                    Enquire Now
+                </a>
+
+            </div>
+
+            <div class="hero-note">
+                SKILL DEVELOPMENT • LEARNING • OPPORTUNITIES
+            </div>
+
+        </div>
+
     </div>
-  </div>
-  <div class="slide">
-    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1600&auto=format&fit=crop" alt="Computer education">
-    <div class="overlay"></div><div class="hero-content">
-      <span class="hero-tag">DIGITAL EDUCATION</span>
-      <h1><span>Computer Skills</span> For A Digital World</h1>
-      <p>Develop Essential Computer Knowledge and Digital Skills to Stay Ahead in Today's Competitive World.</p>
-      <div class="hero-btns"><a href="#courses" class="btn btn-primary">View Courses</a><a href="#contact" class="btn btn-outline">Join Now</a></div>
-    </div>
-  </div>
-  <div class="slide">
-    <img src="https://images.unsplash.com/photo-1521737711867-e3b97375a902?q=80&w=1600&auto=format&fit=crop" alt="Professional skills">
-    <div class="overlay"></div><div class="hero-content">
-      <span class="hero-tag">SKILL DEVELOPMENT</span>
-      <h1>Learn Skills. <span>Become Professional.</span></h1>
-      <p>Improve Your Knowledge, Communication, Confidence and Professional Abilities.</p>
-      <div class="hero-btns"><a href="#courses" class="btn btn-primary">Discover More</a><a href="#contact" class="btn btn-outline">Get Guidance</a></div>
-    </div>
-  </div>
-  <div class="slide">
-    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1600&auto=format&fit=crop" alt="Career guidance">
-    <div class="overlay"></div><div class="hero-content">
-      <span class="hero-tag">CAREER GUIDANCE</span>
-      <h1>Your Career. <span>Your Success Story.</span></h1>
-      <p>Get Career Direction, Professional Guidance and the Right Path to Achieve Your Goals.</p>
-      <div class="hero-btns"><a href="#about" class="btn btn-primary">Know About Us</a><a href="#contact" class="btn btn-outline">Talk To Us</a></div>
-    </div>
-  </div>
-  <div class="slide">
-    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1600&auto=format&fit=crop" alt="Student learning">
-    <div class="overlay"></div><div class="hero-content">
-      <span class="hero-tag">STUDENT EMPOWERMENT</span>
-      <h1><span>Dream Big.</span> Learn More. Achieve More.</h1>
-      <p>Empowering Students With Knowledge, Practical Learning and Confidence for a Better Tomorrow.</p>
-      <div class="hero-btns"><a href="#courses" class="btn btn-primary">Start Learning</a><a href="#contact" class="btn btn-outline">Enquire Now</a></div>
-    </div>
-  </div>
-  <div class="slide">
-    <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=1600&auto=format&fit=crop" alt="Interview preparation">
-    <div class="overlay"></div><div class="hero-content">
-      <span class="hero-tag">JOB READINESS</span>
-      <h1>Prepare Today. <span>Get Job Ready.</span></h1>
-      <p>Build Interview Confidence, Communication Skills and Workplace Readiness for Your Career.</p>
-      <div class="hero-btns"><a href="#why-us" class="btn btn-primary">Our Benefits</a><a href="#contact" class="btn btn-outline">Get Support</a></div>
-    </div>
-  </div>
-  <div class="slide">
-    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=1600&auto=format&fit=crop" alt="Professional workplace">
-    <div class="overlay"></div><div class="hero-content">
-      <span class="hero-tag">PROFESSIONAL GROWTH</span>
-      <h1><span>Upgrade Yourself.</span> Upgrade Your Future.</h1>
-      <p>Stay Updated With Modern Skills and Prepare Yourself for New Professional Opportunities.</p>
-      <div class="hero-btns"><a href="#courses" class="btn btn-primary">Explore Learning</a><a href="#contact" class="btn btn-outline">Connect With Us</a></div>
-    </div>
-  </div>
-  <div class="slide">
-    <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?q=80&w=1600&auto=format&fit=crop" alt="Online learning">
-    <div class="overlay"></div><div class="hero-content">
-      <span class="hero-tag">SMART LEARNING</span>
-      <h1>Learn Smart. <span>Grow Faster.</span></h1>
-      <p>Discover New Learning Opportunities and Take Your First Step Towards a Skilled Future.</p>
-      <div class="hero-btns"><a href="#courses" class="btn btn-primary">Find Your Course</a><a href="#contact" class="btn btn-outline">Enquire Today</a></div>
-    </div>
-  </div>
-  <div class="slide">
-    <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?q=80&w=1600&auto=format&fit=crop" alt="Education and training">
-    <div class="overlay"></div><div class="hero-content">
-      <span class="hero-tag">LEARN • PRACTICE • SUCCEED</span>
-      <h1><span>Education With Purpose.</span> Skills With Impact.</h1>
-      <p>Turn Your Learning Into Practical Knowledge and Your Ambitions Into Achievements.</p>
-      <div class="hero-btns"><a href="#about" class="btn btn-primary">About Academy</a><a href="#contact" class="btn btn-outline">Contact Now</a></div>
-    </div>
-  </div>
-  <div class="slide">
-    <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?q=80&w=1600&auto=format&fit=crop" alt="Student success">
-    <div class="overlay"></div><div class="hero-content">
-      <span class="hero-tag">YOUR FUTURE STARTS HERE</span>
-      <h1><span>SIYA SKILL ACADEMY</span> — Empowering Tomorrow</h1>
-      <p>One Step Towards Knowledge, Skills, Employment and a Brighter Future.</p>
-      <div class="hero-btns"><a href="#studentForm" class="btn btn-primary">Join Our Academy</a><a href="#courses" class="btn btn-outline">Explore Now</a></div>
-    </div>
-  </div>
-  <button class="hero-arrow hero-prev" type="button" aria-label="Previous Slide">&#10094;</button>
-  <button class="hero-arrow hero-next" type="button" aria-label="Next Slide">&#10095;</button>
-  <div class="hero-dots" id="siyaDots"></div>
-  <div class="hero-bottom-label">SIYA SKILL ACADEMY | BY GEJWAAL GROUP</div>
+
 </section>
+
+<!-- TRUST STRIP -->
+
+<div class="trust-strip">
+
+    <div class="container trust-grid">
+
+        <div class="trust-item">
+            <strong>4 Main Courses</strong>
+            <small>Skill Learning Programs</small>
+        </div>
+
+        <div class="trust-item">
+            <strong>School Centres</strong>
+            <small>Learning Partnerships</small>
+        </div>
+
+        <div class="trust-item">
+            <strong>Gaon Centres</strong>
+            <small>Local Skill Development</small>
+        </div>
+
+        <div class="trust-item">
+            <strong>Teacher Network</strong>
+            <small>Learn and Teach</small>
+        </div>
+
+    </div>
+
+</div>
 
 <!-- COURSES -->
-<section class="section courses-section" id="courses">
- <div class="container">
-  <div class="section-title">
-   <span>Our Learning Programs</span>
-   <h2>Explore Our Courses</h2>
-   <p>Discover learning opportunities designed to help you build knowledge, confidence and practical skills.</p>
-  </div>
-  <div class="course-grid">
-   <div class="course-card"><img src="Images/beauty.png" alt="Beauty course"><div class="course-info"><h3>Beauty & Wellness</h3><p>Develop practical beauty, grooming and wellness skills for professional growth.</p><a href="#studentForm">Enquire Now →</a></div></div>
-   <div class="course-card"><img src="Images/tuition.png" alt="Tuition and education"><div class="course-info"><h3>Education & Tuition</h3><p>Build learning foundations and improve academic knowledge and confidence.</p><a href="#studentForm">Enquire Now →</a></div></div>
-   <div class="course-card"><img src="Images/tailoring.png" alt="Tailoring course"><div class="course-info"><h3>Tailoring & Stitching</h3><p>Learn practical stitching and tailoring skills for self-employment opportunities.</p><a href="#studentForm">Enquire Now →</a></div></div>
-   <div class="course-card"><img src="Images/dance.png" alt="Dance training"><div class="course-info"><h3>Dance & Creative Skills</h3><p>Explore creativity, expression and performance through structured learning.</p><a href="#studentForm">Enquire Now →</a></div></div>
-   <div class="course-card"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=900" alt="Computer skills"><div class="course-info"><h3>Computer & Digital Skills</h3><p>Improve your computer knowledge and digital skills for today's opportunities.</p><a href="#studentForm">Enquire Now →</a></div></div>
-   <div class="course-card"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=900" alt="Professional skills"><div class="course-info"><h3>Professional Development</h3><p>Build communication, confidence and workplace readiness.</p><a href="#studentForm">Enquire Now →</a></div></div>
-  </div>
- </div>
+
+<section class="courses-section" id="courses">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span>OUR LEARNING PROGRAMS</span>
+
+            <h2>Explore Our Four Main Courses</h2>
+
+            <p>
+                Choose your preferred course and take the
+                first step towards developing practical skills
+                and creating new opportunities.
+            </p>
+
+        </div>
+
+        <div class="course-grid">
+
+            <!-- COURSE 1 -->
+
+            <div class="course-card">
+
+                <div class="course-image">
+
+                    <img
+                        src="./Images/beauty.png"
+                        alt="Bridal Makeup and Mehndi Course"
+                    >
+
+                </div>
+
+                <div class="course-content">
+
+                    <h3>Bridal Makeup + Mehndi</h3>
+
+                    <p>
+                        Learn bridal makeup, beauty techniques,
+                        grooming and professional mehndi skills.
+                    </p>
+
+                    <a
+                        href="#booking"
+                        class="course-link"
+                        data-course="Bridal Makeup + Mehndi"
+                    >
+                        Enquire About Course →
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- COURSE 2 -->
+
+            <div class="course-card">
+
+                <div class="course-image">
+
+                    <img
+                        src="./Images/dance.png"
+                        alt="Dance Classes"
+                    >
+
+                </div>
+
+                <div class="course-content">
+
+                    <h3>Dance Classes</h3>
+
+                    <p>
+                        Improve your dance skills, expressions,
+                        choreography and stage performance.
+                    </p>
+
+                    <a
+                        href="#booking"
+                        class="course-link"
+                        data-course="Dance Classes"
+                    >
+                        Enquire About Course →
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- COURSE 3 -->
+
+            <div class="course-card">
+
+                <div class="course-image">
+
+                    <img
+                        src="./Images/tailoring.png"
+                        alt="Silai and Tailoring Course"
+                    >
+
+                </div>
+
+                <div class="course-content">
+
+                    <h3>Silai / Tailoring</h3>
+
+                    <p>
+                        Develop stitching, tailoring,
+                        fashion designing and garment-making skills.
+                    </p>
+
+                    <a
+                        href="#booking"
+                        class="course-link"
+                        data-course="Silai / Tailoring"
+                    >
+                        Enquire About Course →
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- COURSE 4 -->
+
+            <div class="course-card">
+
+                <div class="course-image">
+
+                    <img
+                        src="./Images/tuition.png"
+                        alt="Teacher Training Course"
+                    >
+
+                </div>
+
+                <div class="course-content">
+
+                    <h3>Teacher Training</h3>
+
+                    <p>
+                        Develop teaching skills, classroom
+                        confidence and educational capabilities.
+                    </p>
+
+                    <a
+                        href="#booking"
+                        class="course-link"
+                        data-course="Teacher Training"
+                    >
+                        Enquire About Course →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </section>
 
-<!-- ABOUT -->
-<section class="section" id="about">
- <div class="container about-grid">
-  <div class="about-image"><img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=1200" alt="Students in a learning environment"></div>
-  <div class="about-content">
-   <span>ABOUT OUR ACADEMY</span>
-   <h2>Learning Today For A Better Tomorrow</h2>
-   <p>Welcome to SIYA Skill Academy, by Gejwaal Group. Our aim is to encourage learning, practical skill development and confidence building.</p>
-   <p>We believe that knowledge and skills can open doors to new opportunities. Our focus is on supporting learners through guidance and skill-oriented education.</p>
-   <a href="#studentForm" class="btn btn-primary">Start Your Journey</a>
-  </div>
- </div>
+<!-- ABOUT ACADEMY -->
+
+<section id="about">
+
+    <div class="container about-grid">
+
+        <div class="about-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=85&w=1100"
+                alt="Skill Academy Learning"
+            >
+
+        </div>
+
+        <div class="about-content">
+
+            <span class="hero-tag">
+                ABOUT OUR ACADEMY
+            </span>
+
+            <h2>
+                A Platform to Learn,
+                Teach and Grow.
+            </h2>
+
+            <p>
+                SIYA Skill Academy by Gejwaal Group is designed
+                to connect learners, teachers and learning
+                centres through skill-oriented education.
+            </p>
+
+            <p>
+                Our objective is to encourage practical learning,
+                improve confidence and create opportunities
+                through different skill development programs.
+            </p>
+
+            <ul class="about-list">
+
+                <li>Four Main Learning Departments</li>
+
+                <li>School and Village Centre Network</li>
+
+                <li>Student and Teacher Management</li>
+
+                <li>Practical Skill Development</li>
+
+                <li>Structured Academy Management System</li>
+
+            </ul>
+
+            <a href="#admission" class="btn btn-navy">
+                Know More & Join Us
+            </a>
+
+        </div>
+
+    </div>
+
 </section>
 
 <!-- WHY CHOOSE US -->
-<section class="section why-section" id="why-us">
- <div class="container">
-  <div class="section-title"><span>Why SIYA Skill Academy</span><h2>Learn. Grow. Achieve.</h2><p>Build a stronger foundation for your personal and professional journey.</p></div>
-  <div class="why-grid">
-   <div class="why-card"><div class="number">01</div><h3>Skill-Based Learning</h3><p>Focus on practical knowledge and useful skills.</p></div>
-   <div class="why-card"><div class="number">02</div><h3>Career Guidance</h3><p>Get direction and guidance for your career journey.</p></div>
-   <div class="why-card"><div class="number">03</div><h3>Learning Opportunities</h3><p>Explore different learning areas and skill programs.</p></div>
-   <div class="why-card"><div class="number">04</div><h3>Confidence Building</h3><p>Improve communication, confidence and professional readiness.</p></div>
-   <div class="why-card"><div class="number">05</div><h3>Teacher Network</h3><p>Connect with educators and share teaching opportunities.</p></div>
-   <div class="why-card"><div class="number">06</div><h3>Growth Mindset</h3><p>Keep learning, improving and moving towards your goals.</p></div>
-  </div>
- </div>
+
+<section class="why-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span>WHY SIYA SKILL ACADEMY</span>
+
+            <h2>Learn Skills. Build Confidence.</h2>
+
+            <p>
+                Our academy aims to provide an organised
+                learning environment for students and teachers.
+            </p>
+
+        </div>
+
+        <div class="why-grid">
+
+            <div class="why-card">
+
+                <div class="why-icon">🎓</div>
+
+                <h3>Skill-Based Learning</h3>
+
+                <p>
+                    Focus on practical skills and learning
+                    across our four main departments.
+                </p>
+
+            </div>
+
+            <div class="why-card">
+
+                <div class="why-icon">👩‍🏫</div>
+
+                <h3>Teacher Network</h3>
+
+                <p>
+                    Connect teachers and learners through
+                    our academy and centre network.
+                </p>
+
+            </div>
+
+            <div class="why-card">
+
+                <div class="why-icon">🏫</div>
+
+                <h3>School Partnerships</h3>
+
+                <p>
+                    Develop structured learning opportunities
+                    through school centre partnerships.
+                </p>
+
+            </div>
+
+            <div class="why-card">
+
+                <div class="why-icon">🌱</div>
+
+                <h3>Village Development</h3>
+
+                <p>
+                    Encourage local skill learning through
+                    the Gaon Centre model.
+                </p>
+
+            </div>
+
+            <div class="why-card">
+
+                <div class="why-icon">📊</div>
+
+                <h3>Management System</h3>
+
+                <p>
+                    Organised student records, reporting
+                    and department-wise administration.
+                </p>
+
+            </div>
+
+            <div class="why-card">
+
+                <div class="why-icon">🤝</div>
+
+                <h3>Learning Opportunities</h3>
+
+                <p>
+                    Encourage people to learn, teach
+                    and explore new opportunities.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </section>
 
-<!-- TEACHER & STUDENT FORMS -->
-<section class="section forms-section">
- <div class="container">
-  <div class="section-title"><span>Connect With Us</span><h2>Become A Part Of Our Academy</h2><p>Students can enquire about learning opportunities. Teachers can share their details with our academy.</p></div>
-  <div class="forms-grid">
-   <form class="form-card" id="teacherForm">
-    <h3>Teacher Registration</h3><p>Interested in teaching? Submit your details.</p>
-    <div class="form-group"><label for="teacherName">Full Name *</label><input type="text" id="teacherName" name="name" required></div>
-    <div class="form-group"><label for="teacherPhone">Mobile Number *</label><input type="tel" id="teacherPhone" name="phone" required></div>
-    <div class="form-group"><label for="teacherCity">City *</label><input type="text" id="teacherCity" name="city" required></div>
-    <div class="form-group"><label for="teacherCategory">Teaching Category *</label><input type="text" id="teacherCategory" name="category" required></div>
-    <div class="form-group"><label for="teacherQualification">Qualification</label><input type="text" id="teacherQualification" name="qualification"></div>
-    <div class="form-group"><label for="teacherExperience">Experience</label><input type="text" id="teacherExperience" name="experience"></div>
-    <div class="form-group"><label for="teacherDetails">Additional Details</label><textarea id="teacherDetails" name="details"></textarea></div>
-    <button type="submit" class="btn btn-primary form-submit">Submit Teacher Application</button>
-   </form>
+<!-- SCHOOL + GAON CENTRES -->
 
-   <form class="form-card" id="studentForm">
-    <h3>Student Enquiry</h3><p>Interested in learning? Send us your enquiry.</p>
-    <div class="form-group"><label for="studentName">Full Name *</label><input type="text" id="studentName" name="name" required></div>
-    <div class="form-group"><label for="studentPhone">Mobile Number *</label><input type="tel" id="studentPhone" name="phone" required></div>
-    <div class="form-group"><label for="studentCourse">Interested Course *</label>
-     <select id="studentCourse" name="course" required>
-      <option value="">Select a course</option>
-      <option>Beauty & Wellness</option><option>Education & Tuition</option>
-      <option>Tailoring & Stitching</option><option>Dance & Creative Skills</option>
-      <option>Computer & Digital Skills</option><option>Professional Development</option><option>Other</option>
-     </select>
+<section class="centre-section" id="centres">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span>ACADEMY CENTRE NETWORK</span>
+
+            <h2>School + Gaon Centre Program</h2>
+
+            <p>
+                Expand learning opportunities through
+                school and village-based centre partnerships.
+            </p>
+
+        </div>
+
+        <div class="centre-grid">
+
+            <div class="centre-card">
+
+                <h3>🏫 School Centre</h3>
+
+                <div class="centre-price">
+                    ₹1,200
+                </div>
+
+                <p>
+                    Per student / 1 year, as specified in
+                    the academy's centre program brief.
+                </p>
+
+                <br>
+
+                <p>
+                    School Name: Global Public School,
+                    Shahabad – First Partner.
+                </p>
+
+                <br>
+
+                <a href="#booking" class="btn btn-navy">
+                    School Centre Enquiry
+                </a>
+
+            </div>
+
+            <div class="centre-card">
+
+                <h3>🌱 Gaon Centre</h3>
+
+                <div class="centre-price">
+                    1 Gaon = 1 Teacher
+                </div>
+
+                <p>
+                    A local learning centre model designed
+                    to connect village learners with teachers.
+                </p>
+
+                <br>
+
+                <p>
+                    Centre registration and teacher
+                    coordination through academy management.
+                </p>
+
+                <br>
+
+                <a href="#booking" class="btn btn-navy">
+                    Gaon Centre Enquiry
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="partner">
+
+            <p>FIRST PARTNER SCHOOL</p>
+
+            <strong>GLOBAL PUBLIC SCHOOL – SHAHABAD</strong>
+
+        </div>
+
     </div>
-    <div class="form-group"><label for="studentCity">City *</label><input type="text" id="studentCity" name="city" required></div>
-    <button type="submit" class="btn btn-primary form-submit">Send Student Enquiry</button>
-   </form>
-  </div>
- </div>
+
+</section>
+
+<!-- ADMISSION -->
+
+<section class="admission-section" id="admission">
+
+    <div class="container">
+
+        <div class="admission-box">
+
+            <div>
+
+                <h2>Start Your Learning Journey Today!</h2>
+
+                <p>
+                    Interested in learning, teaching or
+                    becoming a part of SIYA Skill Academy?
+                    Contact our academy team for details.
+                </p>
+
+            </div>
+
+            <a href="#booking" class="btn btn-gold">
+                Apply for Admission →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- BOOKING AND ENQUIRY -->
+
+<section class="booking-section" id="booking">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span>ADMISSION & BOOKING</span>
+
+            <h2>Submit Your Enquiry</h2>
+
+            <p>
+                Fill in your details for course admission,
+                bridal booking, dance booking, centre
+                registration or teacher enquiry.
+            </p>
+
+        </div>
+
+        <div class="booking-box">
+
+            <form id="publicBookingForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label>Full Name *</label>
+
+                        <input
+                            type="text"
+                            name="name"
+                            placeholder="Enter your full name"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Mobile Number *</label>
+
+                        <input
+                            type="tel"
+                            name="phone"
+                            placeholder="Enter mobile number"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Select Service *</label>
+
+                        <select name="type" id="bookingType" required>
+
+                            <option value="">Choose Service</option>
+
+                            <option>Course Admission</option>
+
+                            <option>Bridal Makeup + Mehndi Booking</option>
+
+                            <option>Dance Booking</option>
+
+                            <option>Silai / Tailoring Booking</option>
+
+                            <option>Teacher Booking</option>
+
+                            <option>School Centre Registration</option>
+
+                            <option>Gaon Centre Registration</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Select Course</label>
+
+                        <select name="course" id="courseSelect">
+
+                            <option value="">Choose Course</option>
+
+                            <option>Bridal Makeup + Mehndi</option>
+
+                            <option>Dance Classes</option>
+
+                            <option>Silai / Tailoring</option>
+
+                            <option>Teacher Training</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Preferred Date</label>
+
+                        <input
+                            type="date"
+                            name="date"
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>School / Village / Location</label>
+
+                        <input
+                            type="text"
+                            name="location"
+                            placeholder="Enter your location"
+                        >
+
+                    </div>
+
+                    <div class="form-group full-width">
+
+                        <label>Additional Details</label>
+
+                        <textarea
+                            name="details"
+                            placeholder="Write your requirements here..."
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn btn-navy"
+                    style="width:100%"
+                >
+                    Submit Enquiry →
+                </button>
+
+                <p
+                    id="bookingMessage"
+                    style="margin-top:15px;font-size:13px"
+                ></p>
+
+            </form>
+
+        </div>
+
+    </div>
+
 </section>
 
 <!-- CONTACT -->
-<section class="section contact-section" id="contact">
- <div class="container">
-  <h2>Let's Build Your Future Together</h2>
-  <p>Have a question about courses, teaching opportunities or our academy?<br>Get in touch with SIYA Skill Academy.</p>
-  <div class="contact-details">
-   <p><strong>SIYA SKILL ACADEMY</strong></p>
-   <p>By Gejwaal Group</p>
-   <p>Email Id: gajwaalakash@gmail.com</p>
-   <p>WhatsApp: +91 90586 84036</p>
-  </div>
-  <a href="https://wa.me/919058684036" target="_blank" rel="noopener" class="btn btn-primary">Chat With Us on WhatsApp</a>
- </div>
+
+<section class="contact-section" id="contact">
+
+    <div class="container">
+
+        <span class="hero-tag">GET IN TOUCH</span>
+
+        <h2>Let's Grow Together</h2>
+
+        <p>
+            SIYA SKILL ACADEMY<br>
+            By Gejwaal Group<br>
+            Royal Beauty World, Shahabad
+        </p>
+
+        <!-- CONTACT DETAILS WILL BE CONFIGURED IN PART 2 -->
+
+        <div class="contact-buttons">
+
+            <a
+                href="#booking"
+                class="btn btn-gold"
+            >
+                Send Enquiry
+            </a>
+
+            <a
+                href="#portal"
+                class="btn btn-outline"
+            >
+                Management Login
+            </a>
+
+        </div>
+
+    </div>
+
 </section>
 
 <!-- FOOTER -->
-<footer class="site-footer">
- <div class="container">© <span id="currentYear"></span> <strong>SIYA SKILL ACADEMY</strong> | By Gejwaal Group. All Rights Reserved.</div>
+
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+
+                <h3>SIYA SKILL ACADEMY</h3>
+
+                <p>
+                    Seekho, Sikhao aur Kamaao.
+                    A platform connecting skills,
+                    learning and opportunities.
+                </p>
+
+                <p>By Gejwaal Group</p>
+
+            </div>
+
+            <div>
+
+                <h3>Quick Links</h3>
+
+                <p><a href="#home">Home</a></p>
+
+                <p><a href="#courses">Our Courses</a></p>
+
+                <p><a href="#about">About Us</a></p>
+
+                <p><a href="#centres">Centres</a></p>
+
+            </div>
+
+            <div>
+
+                <h3>Academy</h3>
+
+                <p><a href="#admission">Admission</a></p>
+
+                <p><a href="#booking">Booking</a></p>
+
+                <p><a href="#contact">Contact</a></p>
+
+                <p><a href="#portal">Portal Login</a></p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            © <span id="currentYear">2026</span>
+            SIYA SKILL ACADEMY | By Gejwaal Group.
+            All Rights Reserved.
+
+        </div>
+
+    </div>
+
 </footer>
 
-<!-- FLOATING WHATSAPP -->
-<a class="whatsapp-float" href="https://wa.me/919058684036" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">☏</a>
+<!-- WHATSAPP FLOATING BUTTON
+     NUMBER WILL BE CONNECTED IN PART 2 -->
 
-<!-- =========================================
-     SIYA SKILL ACADEMY VIDEO POPUP
-========================================= -->
+<a
+    href="#contact"
+    class="whatsapp-float"
+    aria-label="WhatsApp Contact"
+>
+    ✆
+</a>
 
-<div class="video-modal" id="videoModal" aria-hidden="true">
+<!-- BACK TO TOP -->
 
-    <div class="video-modal-content">
+<button
+    class="back-top"
+    id="backTop"
+    type="button"
+    aria-label="Back to top"
+>
+    ↑
+</button>
 
-        <button type="button"
-                class="video-close"
-                id="closeVideoPopup"
-                aria-label="Close Video">
-            &times;
-        </button>
 
-        <div class="video-container">
+<!-- =====================================================
+ SIYA SKILL ACADEMY - PART 2
+ FIREBASE + THREE LEVEL LOGIN SYSTEM
+===================================================== -->
 
-            <iframe
-                id="academyVideo"
-                src=""
-                title="SIYA Skill Academy Introduction Video"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen>
-            </iframe>
+<!-- FIREBASE SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-storage-compat.js"></script>
+<style>
 
-        </div>
+/* LOGIN PORTAL */
 
-        <div class="video-caption">
-            <h3>Welcome to SIYA Skill Academy</h3>
-            <p>Learn • Develop Skills • Build Your Future</p>
+.portal-section {
+    background: #f3f6fb;
+    padding: 65px 0;
+}
+
+.portal-login {
+    max-width: 480px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(7,26,53,.12);
+    border-top: 5px solid #e5b94f;
+}
+
+.portal-login h2 {
+    color: #071a35;
+    text-align: center;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.portal-subtitle {
+    text-align: center;
+    color: #718096;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.portal-logo {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    margin: 0 auto 15px;
+}
+
+.portal-field {
+    margin-bottom: 18px;
+}
+
+.portal-field label {
+    display: block;
+    color: #071a35;
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.portal-field input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dce3ed;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+.portal-field input:focus {
+    border-color: #e5b94f;
+}
+
+.portal-submit {
+    width: 100%;
+    padding: 15px;
+    background: #071a35;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.portal-submit:hover {
+    background: #173c69;
+}
+
+.portal-message {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.portal-help {
+    text-align: center;
+    font-size: 11px;
+    color: #718096;
+    margin-top: 18px;
+}
+
+/* DASHBOARD */
+
+#siyaDashboard {
+    display: none;
+    min-height: 650px;
+    background: #f4f6fa;
+    padding: 35px 0;
+}
+
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: 245px 1fr;
+    gap: 22px;
+}
+
+.dashboard-sidebar {
+    background: #071a35;
+    border-radius: 13px;
+    padding: 22px 15px;
+    color: white;
+    height: fit-content;
+}
+
+.dashboard-sidebar h3 {
+    color: #e5b94f;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.dashboard-sidebar p {
+    font-size: 11px;
+    color: #cbd5e1;
+    margin-bottom: 23px;
+    word-break: break-word;
+}
+
+.dashboard-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dashboard-nav button {
+    text-align: left;
+    padding: 12px;
+    background: transparent;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.dashboard-nav button:hover,
+.dashboard-nav button.active {
+    background: #1c3d67;
+    color: #e5b94f;
+}
+
+.dashboard-main {
+    min-width: 0;
+}
+
+.dashboard-top {
+    background: white;
+    padding: 23px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.04);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.dashboard-top h2 {
+    color: #071a35;
+    font-size: 21px;
+}
+
+.dashboard-top p {
+    color: #718096;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.dashboard-role {
+    display: inline-block;
+    background: #fff3cf;
+    color: #765511;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.dashboard-welcome {
+    background: linear-gradient(110deg,#071a35,#193e6a);
+    color: white;
+    padding: 27px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+}
+
+.dashboard-welcome h3 {
+    color: #e5b94f;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.dashboard-welcome p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #dce5f2;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.dash-card {
+    background: white;
+    padding: 23px;
+    border-radius: 11px;
+    border: 1px solid #e5eaf1;
+}
+
+.dash-card span {
+    font-size: 12px;
+    color: #718096;
+}
+
+.dash-card h3 {
+    font-size: 24px;
+    color: #071a35;
+    margin-top: 10px;
+}
+
+.dashboard-panel {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    min-height: 190px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.04);
+}
+
+.dashboard-panel h3 {
+    color: #071a35;
+    margin-bottom: 13px;
+}
+
+.dashboard-panel p {
+    font-size: 13px;
+    line-height: 1.9;
+    color: #718096;
+}
+
+.dash-logout {
+    width: 100%;
+    padding: 12px;
+    background: #b42318;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-weight: 800;
+    margin-top: 22px;
+    cursor: pointer;
+}
+
+.dash-notice {
+    background: #fff8e7;
+    border: 1px solid #f0d99d;
+    border-radius: 8px;
+    padding: 15px;
+    color: #765511;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 18px;
+}
+
+@media(max-width:750px) {
+
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-sidebar {
+        width: 100%;
+    }
+
+    .dashboard-nav {
+        display: grid;
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .dashboard-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .portal-login {
+        padding: 25px 20px;
+    }
+
+}
+
+@media(max-width:430px) {
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style>
+
+
+<!-- PORTAL LOGIN SECTION -->
+
+<section class="portal-section" id="portal">
+
+    <div class="container">
+
+        <div class="portal-login" id="siyaLoginBox">
+
+            <img
+                src="./siya_skill_academy_logo.jpeg"
+                class="portal-logo"
+                alt="SIYA Academy"
+            >
+
+            <h2>Academy Management Portal</h2>
+
+            <p class="portal-subtitle">
+                Secure Login for Owner, MD and Teachers
+            </p>
+
+            <form id="siyaLoginForm">
+
+                <div class="portal-field">
+
+                    <label>Email Address</label>
+
+                    <input
+                        type="email"
+                        id="siyaEmail"
+                        placeholder="Enter registered email"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+                <div class="portal-field">
+
+                    <label>Password</label>
+
+                    <input
+                        type="password"
+                        id="siyaPassword"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="portal-submit"
+                    id="siyaLoginButton"
+                >
+                    LOGIN TO DASHBOARD
+                </button>
+
+                <div
+                    class="portal-message"
+                    id="siyaLoginMessage"
+                    aria-live="polite"
+                ></div>
+
+            </form>
+
+            <p class="portal-help">
+                Authorised Academy Members Only
+            </p>
+
         </div>
 
     </div>
 
-</div>
+</section>
 
-    <!-- COMPLETE WEBSITE JAVASCRIPT -->
+
+<!-- PRIVATE DASHBOARD -->
+
+<section id="siyaDashboard">
+
+    <div class="container dashboard-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="dashboard-sidebar">
+
+            <h3>SIYA ACADEMY</h3>
+
+            <p id="dashboardUserEmail">
+                Academy User
+            </p>
+
+            <nav class="dashboard-nav">
+
+                <button class="active" data-dash-view="overview">
+                    🏠 Overview
+                </button>
+
+                <button data-dash-view="students">
+                    👨‍🎓 Students
+                </button>
+
+                <button data-dash-view="fees">
+                    💰 Fees
+                </button>
+
+                <button data-dash-view="teachers">
+                    👩‍🏫 Teachers
+                </button>
+
+                <button data-dash-view="reports">
+                    📊 Daily Reports
+                </button>
+
+                <button data-dash-view="bookings">
+                    📅 Bookings
+                </button>
+
+                <button data-dash-view="centres">
+                    🏫 Centres
+                </button>
+
+                <button data-dash-view="accounts">
+                    👥 User Accounts
+                </button>
+
+            </nav>
+
+            <button
+                class="dash-logout"
+                id="siyaLogoutButton"
+                type="button"
+            >
+                LOGOUT
+            </button>
+
+        </aside>
+
+
+        <!-- MAIN DASHBOARD -->
+
+        <main class="dashboard-main">
+
+            <div class="dashboard-top">
+
+                <div>
+
+                    <h2>Academy Dashboard</h2>
+
+                    <p id="dashboardDepartment">
+                        Management Control Panel
+                    </p>
+
+                </div>
+
+                <span
+                    class="dashboard-role"
+                    id="dashboardRole"
+                >
+                    OWNER
+                </span>
+
+            </div>
+
+
+            <div class="dashboard-welcome">
+
+                <h3 id="dashboardWelcome">
+                    Welcome to SIYA Skill Academy
+                </h3>
+
+                <p>
+                    Manage academy activities through your
+                    authorised account and assigned permissions.
+                </p>
+
+            </div>
+
+
+            <div class="dashboard-cards">
+
+                <div class="dash-card">
+                    <span>My Role</span>
+                    <h3 id="dashRoleValue">-</h3>
+                </div>
+
+                <div class="dash-card">
+                    <span>Department</span>
+                    <h3 id="dashDepartmentValue">-</h3>
+                </div>
+
+                <div class="dash-card">
+                    <span>Account Status</span>
+                    <h3 id="dashStatusValue">-</h3>
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-panel" id="dashboardContent">
+
+                <h3>Welcome to Your Dashboard</h3>
+
+                <p>
+                    Your authorised dashboard is ready.
+                    Select a section from the left navigation.
+                </p>
+
+                <div class="dash-notice">
+                    Student management, fee records, booking
+                    approvals, teacher reports and other
+                    live database functions will be connected
+                    in PART 3.
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</section>
+
+
+<!-- FIREBASE CONFIGURATION + AUTHENTICATION -->
+
 <script>
-"use strict";
 
-document.addEventListener("DOMContentLoaded", function () {
+// =====================================================
+// 1. FIREBASE CONFIGURATION
+// =====================================================
 
-  /* MOBILE NAVIGATION */
-  const menuToggle = document.getElementById("menuToggle");
-  const navMenu = document.getElementById("navMenu");
+const firebaseConfig = {
 
-  if (menuToggle && navMenu) {
-    menuToggle.addEventListener("click", function () {
-      const isOpen = navMenu.classList.toggle("active");
-      menuToggle.classList.toggle("active", isOpen);
-      menuToggle.textContent = isOpen ? "✕" : "☰";
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
-    });
+    apiKey: "PASTE_YOUR_API_KEY",
 
-    navMenu.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        navMenu.classList.remove("active");
-        menuToggle.classList.remove("active");
-        menuToggle.textContent = "☰";
-        menuToggle.setAttribute("aria-expanded", "false");
-      });
-    });
+    authDomain: "PASTE_YOUR_PROJECT_ID.firebaseapp.com",
 
-    document.addEventListener("click", function (event) {
-      if (
-        navMenu.classList.contains("active") &&
-        !navMenu.contains(event.target) &&
-        !menuToggle.contains(event.target)
-      ) {
-        navMenu.classList.remove("active");
-        menuToggle.classList.remove("active");
-        menuToggle.textContent = "☰";
-        menuToggle.setAttribute("aria-expanded", "false");
-      }
-    });
-  }
+    projectId: "PASTE_YOUR_PROJECT_ID",
 
-  /* HERO SLIDER */
-  const heroSlider = document.querySelector(".hero-slider");
+    storageBucket: "PASTE_YOUR_STORAGE_BUCKET",
 
-  if (heroSlider) {
-    const slides = Array.from(heroSlider.querySelectorAll(".slide"));
-    const nextBtn = heroSlider.querySelector(".hero-next");
-    const prevBtn = heroSlider.querySelector(".hero-prev");
-    const dotsContainer = document.getElementById("siyaDots");
+    messagingSenderId: "PASTE_YOUR_MESSAGING_SENDER_ID",
 
-    let currentSlide = 0;
-    let slideTimer = null;
+    appId: "PASTE_YOUR_APP_ID"
 
-    if (slides.length > 0) {
+};
 
-      /* CREATE SLIDER DOTS */
-      if (dotsContainer) {
-        dotsContainer.innerHTML = "";
 
-        slides.forEach(function (_, index) {
-          const dot = document.createElement("button");
-          dot.type = "button";
-          dot.setAttribute("aria-label", "Go to slide " + (index + 1));
+// =====================================================
+// 2. INITIALIZE FIREBASE
+// =====================================================
 
-          dot.addEventListener("click", function () {
-            showSlide(index);
-            restartSlider();
-          });
+if (!firebase.apps.length) {
 
-          dotsContainer.appendChild(dot);
-        });
-      }
+    firebase.initializeApp(firebaseConfig);
 
-      /* DISPLAY SELECTED SLIDE */
-      function showSlide(index) {
-        currentSlide = (index + slides.length) % slides.length;
+}
 
-        slides.forEach(function (slide, i) {
-          slide.classList.toggle("active", i === currentSlide);
-        });
+const siyaAuth = firebase.auth();
 
-        if (dotsContainer) {
-          dotsContainer.querySelectorAll("button").forEach(function (dot, i) {
-            dot.classList.toggle("active", i === currentSlide);
-          });
-        }
-      }
+const siyaDB = firebase.firestore();
 
-      function nextSlide() {
-        showSlide(currentSlide + 1);
-      }
 
-      function previousSlide() {
-        showSlide(currentSlide - 1);
-      }
+// =====================================================
+// 3. ACADEMY DEPARTMENTS
+// =====================================================
 
-      /* AUTO PLAY EVERY 5 SECONDS */
-      function startSlider() {
-        clearInterval(slideTimer);
-        slideTimer = setInterval(nextSlide, 5000);
-      }
+const siyaDepartments = {
 
-      function restartSlider() {
-        startSlider();
-      }
+    bridal: "Makeup + Mehndi Department",
 
-      if (nextBtn) {
-        nextBtn.addEventListener("click", function () {
-          nextSlide();
-          restartSlider();
-        });
-      }
+    dance: "Dance Department",
 
-      if (prevBtn) {
-        prevBtn.addEventListener("click", function () {
-          previousSlide();
-          restartSlider();
-        });
-      }
+    tailoring: "Silai / Tailoring Department",
 
-      /* PAUSE WHEN MOUSE HOVERS */
-      heroSlider.addEventListener("mouseenter", function () {
-        clearInterval(slideTimer);
-      });
+    school: "School + Gaon Centre Department"
 
-      heroSlider.addEventListener("mouseleave", function () {
-        startSlider();
-      });
+};
 
-      /* PAUSE WHEN TAB IS HIDDEN */
-      document.addEventListener("visibilitychange", function () {
-        if (document.hidden) {
-          clearInterval(slideTimer);
-        } else {
-          startSlider();
-        }
-      });
 
-      /* MOBILE SWIPE */
-      let touchStartX = 0;
-      let touchEndX = 0;
+// =====================================================
+// 4. GLOBAL USER DATA
+// =====================================================
 
-      heroSlider.addEventListener("touchstart", function (event) {
-        touchStartX = event.changedTouches[0].screenX;
-      }, { passive: true });
+let siyaCurrentUser = null;
 
-      heroSlider.addEventListener("touchend", function (event) {
-        touchEndX = event.changedTouches[0].screenX;
-        const difference = touchStartX - touchEndX;
+let siyaCurrentProfile = null;
 
-        if (Math.abs(difference) > 50) {
-          if (difference > 0) {
-            nextSlide();
-          } else {
-            previousSlide();
-          }
-          restartSlider();
-        }
-      }, { passive: true });
 
-      showSlide(0);
-      startSlider();
+// =====================================================
+// 5. ELEMENT REFERENCES
+// =====================================================
 
-      console.log("SIYA SLIDER STARTED:", slides.length, "slides found.");
+const siyaLoginForm =
+document.getElementById("siyaLoginForm");
 
-    } else {
-      console.error("SIYA SLIDER ERROR: No slides found.");
+const siyaLoginBox =
+document.getElementById("siyaLoginBox");
+
+const siyaDashboard =
+document.getElementById("siyaDashboard");
+
+const siyaLoginMessage =
+document.getElementById("siyaLoginMessage");
+
+const siyaLoginButton =
+document.getElementById("siyaLoginButton");
+
+
+// =====================================================
+// 6. SHOW MESSAGE
+// =====================================================
+
+function siyaMessage(message, color) {
+
+    siyaLoginMessage.textContent = message;
+
+    siyaLoginMessage.style.color = color;
+
+}
+
+
+// =====================================================
+// 7. ROLE NAME
+// =====================================================
+
+function siyaRoleName(role) {
+
+    const names = {
+
+        owner: "OWNER",
+
+        md: "MANAGING DIRECTOR",
+
+        teacher: "TEACHER"
+
+    };
+
+    return names[role] || "UNAUTHORISED";
+
+}
+
+
+// =====================================================
+// 8. LOGIN FORM
+// =====================================================
+
+siyaLoginForm.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const email =
+    document.getElementById("siyaEmail").value.trim();
+
+    const password =
+    document.getElementById("siyaPassword").value;
+
+    siyaLoginButton.disabled = true;
+
+    siyaLoginButton.textContent = "VERIFYING LOGIN...";
+
+    siyaMessage("Please wait, verifying your account...", "#a77b20");
+
+    try {
+
+        await siyaAuth.signInWithEmailAndPassword(
+            email,
+            password
+        );
+
+        // Authentication state listener handles profile loading.
+
     }
-  } else {
-    console.error("SIYA SLIDER ERROR: .hero-slider not found.");
-  }
 
-  /* WHATSAPP CONFIGURATION */
-  const whatsappNumber = "919058684036";
+    catch(error) {
 
-  function openWhatsApp(message) {
-    const whatsappURL =
-      "https://wa.me/" +
-      whatsappNumber +
-      "?text=" +
-      encodeURIComponent(message);
+        console.error("SIYA LOGIN ERROR:", error);
 
-    window.open(whatsappURL, "_blank", "noopener,noreferrer");
-  }
+        let message = "Login failed. Please check your details.";
 
-  /* TEACHER REGISTRATION FORM */
-  const teacherForm = document.getElementById("teacherForm");
+        if(error.code === "auth/invalid-credential") {
+            message = "Incorrect email or password.";
+        }
 
-  if (teacherForm) {
-    teacherForm.addEventListener("submit", function (event) {
-      event.preventDefault();
+        if(error.code === "auth/user-not-found") {
+            message = "Account does not exist.";
+        }
 
-      if (!teacherForm.reportValidity()) return;
+        if(error.code === "auth/too-many-requests") {
+            message = "Too many attempts. Please try later.";
+        }
 
-      const data = new FormData(teacherForm);
+        siyaMessage(message, "#dc2626");
 
-      const message = [
-        "SIYA SKILL ACADEMY - TEACHER APPLICATION",
-        "",
-        "Name: " + (data.get("name") || ""),
-        "Mobile: " + (data.get("phone") || ""),
-        "City: " + (data.get("city") || ""),
-        "Category: " + (data.get("category") || ""),
-        "Qualification: " + (data.get("qualification") || "Not provided"),
-        "Experience: " + (data.get("experience") || "Not provided"),
-        "Details: " + (data.get("details") || "Not provided")
-      ].join("\n");
+        siyaLoginButton.disabled = false;
 
-      openWhatsApp(message);
+        siyaLoginButton.textContent = "LOGIN TO DASHBOARD";
+
+    }
+
+});
+
+
+// =====================================================
+// 9. AUTHENTICATION STATE LISTENER
+// =====================================================
+
+siyaAuth.onAuthStateChanged(async function(user) {
+
+    if(!user) {
+
+        siyaCurrentUser = null;
+
+        siyaCurrentProfile = null;
+
+        siyaDashboard.style.display = "none";
+
+        siyaLoginBox.style.display = "block";
+
+        siyaLoginButton.disabled = false;
+
+        siyaLoginButton.textContent = "LOGIN TO DASHBOARD";
+
+        return;
+
+    }
+
+    siyaCurrentUser = user;
+
+    try {
+
+        const profileDoc = await siyaDB
+            .collection("users")
+            .doc(user.uid)
+            .get();
+
+        if(!profileDoc.exists) {
+
+            await siyaAuth.signOut();
+
+            siyaMessage(
+                "Your account profile is not configured. Contact the Owner.",
+                "#dc2626"
+            );
+
+            return;
+
+        }
+
+        const profile = profileDoc.data();
+
+        if(profile.active !== true) {
+
+            await siyaAuth.signOut();
+
+            siyaMessage(
+                "Your account is inactive. Contact the Owner.",
+                "#dc2626"
+            );
+
+            return;
+
+        }
+
+        if(!["owner","md","teacher"].includes(profile.role)) {
+
+            await siyaAuth.signOut();
+
+            siyaMessage(
+                "Invalid account permissions.",
+                "#dc2626"
+            );
+
+            return;
+
+        }
+
+        if(profile.role === "md" &&
+           !Object.prototype.hasOwnProperty.call(
+               siyaDepartments,
+               profile.department
+           )) {
+
+            await siyaAuth.signOut();
+
+            siyaMessage(
+                "Department assignment is invalid.",
+                "#dc2626"
+            );
+
+            return;
+
+        }
+
+        siyaCurrentProfile = profile;
+
+        siyaShowDashboard(user, profile);
+
+    }
+
+    catch(error) {
+
+        console.error("PROFILE ERROR:", error);
+
+        siyaMessage(
+            "Unable to verify account permissions. Check Firebase configuration and Firestore rules.",
+            "#dc2626"
+        );
+
+        await siyaAuth.signOut();
+
+    }
+
+});
+
+
+// =====================================================
+// 10. DISPLAY AUTHORISED DASHBOARD
+// =====================================================
+
+function siyaShowDashboard(user, profile) {
+
+    siyaLoginBox.style.display = "none";
+
+    siyaDashboard.style.display = "block";
+
+    const role = profile.role;
+
+    const name = profile.displayName || "Academy Member";
+
+    const department = profile.department || "all";
+
+    document.getElementById(
+        "dashboardUserEmail"
+    ).textContent = user.email;
+
+    document.getElementById(
+        "dashboardWelcome"
+    ).textContent = "Welcome, " + name;
+
+    document.getElementById(
+        "dashboardRole"
+    ).textContent = siyaRoleName(role);
+
+    document.getElementById(
+        "dashRoleValue"
+    ).textContent = siyaRoleName(role);
+
+    document.getElementById(
+        "dashDepartmentValue"
+    ).textContent =
+    siyaDepartments[department] || "All Departments";
+
+    document.getElementById(
+        "dashStatusValue"
+    ).textContent = "ACTIVE";
+
+    document.getElementById(
+        "dashboardDepartment"
+    ).textContent =
+    siyaDepartments[department] || "Complete Academy Management";
+
+    siyaSetDashboardPermissions(role);
+
+    siyaDashboard.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
     });
-  }
 
-  /* STUDENT ENQUIRY FORM */
-  const studentForm = document.getElementById("studentForm");
+}
 
-  if (studentForm) {
-    studentForm.addEventListener("submit", function (event) {
-      event.preventDefault();
 
-      if (!studentForm.reportValidity()) return;
+// =====================================================
+// 11. ROLE-BASED NAVIGATION PERMISSIONS
+// =====================================================
 
-      const data = new FormData(studentForm);
+function siyaSetDashboardPermissions(role) {
 
-      const message = [
-        "SIYA SKILL ACADEMY - STUDENT ENQUIRY",
-        "",
-        "Name: " + (data.get("name") || ""),
-        "Mobile: " + (data.get("phone") || ""),
-        "Course: " + (data.get("course") || ""),
-        "City: " + (data.get("city") || "")
-      ].join("\n");
+    document.querySelectorAll(
+        ".dashboard-nav button"
+    ).forEach(button => {
 
-      openWhatsApp(message);
+        const view = button.dataset.dashView;
+
+        button.style.display = "block";
+
+        if(role === "teacher" &&
+           ["fees","teachers","centres","accounts","bookings"].includes(view)) {
+
+            button.style.display = "none";
+
+        }
+
+        if(role === "md" && view === "accounts") {
+
+            button.style.display = "none";
+
+        }
+
     });
-  }
 
-  /* AUTOMATIC COPYRIGHT YEAR */
-  const currentYear = document.getElementById("currentYear");
+    siyaOpenDashboardView("overview");
 
-  if (currentYear) {
-    currentYear.textContent = new Date().getFullYear();
-  }
+}
 
-  /* SMOOTH NAVIGATION */
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
 
-  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
-    link.addEventListener("click", function (event) {
-      const targetId = link.getAttribute("href");
+// =====================================================
+// 12. DASHBOARD NAVIGATION
+// =====================================================
 
-      if (!targetId || targetId === "#") return;
+document.querySelectorAll(
+    ".dashboard-nav button"
+).forEach(button => {
 
-      const target = document.querySelector(targetId);
+    button.addEventListener("click", function() {
 
-      if (target) {
+        document.querySelectorAll(
+            ".dashboard-nav button"
+        ).forEach(btn => btn.classList.remove("active"));
+
+        this.classList.add("active");
+
+        siyaOpenDashboardView(
+            this.dataset.dashView
+        );
+
+    });
+
+});
+
+
+// =====================================================
+// 13. DASHBOARD PAGE CONTENT
+// =====================================================
+
+function siyaOpenDashboardView(view) {
+
+    const content = document.getElementById(
+        "dashboardContent"
+    );
+
+    const role = siyaCurrentProfile?.role;
+
+    const department = siyaCurrentProfile?.department;
+
+    const titles = {
+
+        overview: "Dashboard Overview",
+
+        students: "Student Management",
+
+        fees: "Fee Management",
+
+        teachers: "Teacher Management",
+
+        reports: "Daily Reports",
+
+        bookings: "Booking Management",
+
+        centres: "School + Gaon Centre Management",
+
+        accounts: "User Account Management"
+
+    };
+
+    const descriptions = {
+
+        overview:
+        "Welcome to your SIYA Skill Academy dashboard.",
+
+        students:
+        "View and manage student records, course details, and assigned students.",
+
+        fees:
+        "Manage student fees, payment status and outstanding balances.",
+
+        teachers:
+        "Manage teacher information and department assignments.",
+
+        reports:
+        "View daily teacher reports, learning progress and uploaded photographs.",
+
+        bookings:
+        "Manage bridal, dance, tailoring and teacher booking requests.",
+
+        centres:
+        "Manage school centre and village centre information.",
+
+        accounts:
+        "Owner account administration and authorised user management."
+
+    };
+
+    if(role === "teacher" &&
+       ["fees","teachers","centres","accounts","bookings"].includes(view)) {
+
+        return;
+
+    }
+
+    if(role === "md" && view === "accounts") {
+
+        return;
+
+    }
+
+    content.replaceChildren();
+
+    const heading = document.createElement("h3");
+
+    heading.textContent = titles[view] || "Dashboard";
+
+    const description = document.createElement("p");
+
+    description.textContent = descriptions[view] || "";
+
+    content.append(heading, description);
+
+    const notice = document.createElement("div");
+
+    notice.className = "dash-notice";
+
+    notice.textContent =
+    "Database functions for this section will be activated in PART 3. Your access is limited according to your assigned role.";
+
+    content.appendChild(notice);
+
+    const departmentInfo = document.createElement("p");
+
+    departmentInfo.style.marginTop = "15px";
+
+    departmentInfo.textContent =
+    "Your Department: " +
+    (siyaDepartments[department] || "All Departments");
+
+    content.appendChild(departmentInfo);
+
+}
+
+
+// =====================================================
+// 14. LOGOUT
+// =====================================================
+
+document.getElementById(
+    "siyaLogoutButton"
+).addEventListener("click", async function() {
+
+    try {
+
+        await siyaAuth.signOut();
+
+        document.getElementById(
+            "siyaLoginForm"
+        ).reset();
+
+        siyaMessage(
+            "You have logged out successfully.",
+            "#16a34a"
+        );
+
+        document.getElementById("portal").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }
+
+    catch(error) {
+
+        alert("Logout failed. Please try again.");
+
+        console.error(error);
+
+    }
+
+});
+
+</script>
+
+
+<!-- =====================================================
+ SIYA SKILL ACADEMY - PART 3
+ LIVE DATABASE MANAGEMENT SYSTEM
+ FIRESTORE + STORAGE + STUDENTS + FEES + REPORTS
+ BOOKINGS + CENTRES + NOTIFICATIONS + RANKING
+===================================================== -->
+
+<script>
+
+// =====================================================
+// 1. FIREBASE STORAGE
+// =====================================================
+
+const siyaStorage = firebase.storage();
+
+// =====================================================
+// 2. GLOBAL DATABASE HELPERS
+// =====================================================
+
+const siyaCollections = {
+    students: "students",
+    fees: "fees",
+    reports: "reports",
+    bookings: "bookings",
+    centres: "centres",
+    notifications: "notifications",
+    users: "users"
+};
+
+function siyaEl(tag, textValue = "") {
+    const el = document.createElement(tag);
+    el.textContent = textValue;
+    return el;
+}
+
+function siyaButton(textValue, callback, className = "btn btn-navy") {
+    const button = siyaEl("button", textValue);
+    button.type = "button";
+    button.className = className;
+    button.addEventListener("click", callback);
+    return button;
+}
+
+function siyaInput(labelText, name, type = "text", required = false) {
+    const wrap = siyaEl("div");
+    wrap.className = "form-group";
+
+    const label = siyaEl("label", labelText);
+    const input = document.createElement("input");
+
+    input.name = name;
+    input.type = type;
+    input.required = required;
+    input.className = "siya-db-input";
+
+    wrap.append(label, input);
+
+    return {wrap, input};
+}
+
+function siyaSelect(labelText, name, options) {
+    const wrap = siyaEl("div");
+    wrap.className = "form-group";
+
+    const label = siyaEl("label", labelText);
+    const select = document.createElement("select");
+
+    select.name = name;
+    select.className = "siya-db-input";
+
+    options.forEach(item => {
+        const option = document.createElement("option");
+        option.value = item.value;
+        option.textContent = item.label;
+        select.appendChild(option);
+    });
+
+    wrap.append(label, select);
+
+    return {wrap, input: select};
+}
+
+function siyaTextarea(labelText, name, required = false) {
+    const wrap = siyaEl("div");
+    wrap.className = "form-group";
+
+    const label = siyaEl("label", labelText);
+    const textarea = document.createElement("textarea");
+
+    textarea.name = name;
+    textarea.required = required;
+    textarea.className = "siya-db-input";
+
+    wrap.append(label, textarea);
+
+    return {wrap, input: textarea};
+}
+
+function siyaFormMessage(container, message, success = true) {
+    const p = siyaEl("p", message);
+    p.style.color = success ? "#15803d" : "#dc2626";
+    p.style.fontWeight = "700";
+    p.style.marginTop = "15px";
+    container.appendChild(p);
+}
+
+function siyaMoney(value) {
+    return "₹" + Number(value || 0).toLocaleString("en-IN");
+}
+
+function siyaToday() {
+    return new Date().toISOString().slice(0, 10);
+}
+
+function siyaCurrentDepartment() {
+    return siyaCurrentProfile?.role === "md"
+        ? siyaCurrentProfile.department
+        : "";
+}
+
+function siyaCanManageAll() {
+    return siyaCurrentProfile?.role === "owner";
+}
+
+function siyaCanManageDepartment() {
+    return ["owner", "md"].includes(
+        siyaCurrentProfile?.role
+    );
+}
+
+function siyaRequireLogin() {
+    if (!siyaCurrentUser || !siyaCurrentProfile) {
+        throw new Error("Please login first.");
+    }
+}
+
+function siyaAddRecordScope(query, field = "department") {
+    if (siyaCurrentProfile?.role === "md") {
+        return query.where(
+            field,
+            "==",
+            siyaCurrentProfile.department
+        );
+    }
+
+    if (siyaCurrentProfile?.role === "teacher") {
+        return query.where(
+            "teacherId",
+            "==",
+            siyaCurrentUser.uid
+        );
+    }
+
+    return query;
+}
+
+function siyaShowPanel(title, description, formElements = []) {
+    const content = document.getElementById("dashboardContent");
+    content.replaceChildren();
+
+    const heading = siyaEl("h3", title);
+    const paragraph = siyaEl("p", description);
+
+    content.append(heading, paragraph);
+
+    formElements.forEach(element => {
+        content.appendChild(element);
+    });
+
+    content.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+// =====================================================
+// 3. STUDENT MANAGEMENT
+// =====================================================
+
+async function siyaLoadStudents() {
+    siyaRequireLogin();
+
+    const query = siyaAddRecordScope(
+        siyaDB.collection("students")
+    );
+
+    const snapshot = await query
+        .orderBy("createdAt", "desc")
+        .limit(100)
+        .get();
+
+    return snapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+    }));
+}
+
+function siyaStudentView() {
+    siyaRequireLogin();
+
+    const role = siyaCurrentProfile.role;
+
+    const elements = [];
+
+    if (siyaCanManageDepartment()) {
+        const form = document.createElement("form");
+        form.className = "siya-data-form";
+
+        const name = siyaInput(
+            "Student Full Name",
+            "name",
+            "text",
+            true
+        );
+
+        const phone = siyaInput(
+            "Mobile Number",
+            "phone",
+            "tel",
+            true
+        );
+
+        const course = siyaSelect(
+            "Course",
+            "department",
+            [
+                {value:"bridal",label:"Bridal Makeup + Mehndi"},
+                {value:"dance",label:"Dance"},
+                {value:"tailoring",label:"Silai / Tailoring"},
+                {value:"school",label:"School + Gaon Centre"}
+            ]
+        );
+
+        const centre = siyaInput(
+            "Centre Name",
+            "centre",
+            "text"
+        );
+
+        const teacher = siyaInput(
+            "Assigned Teacher UID",
+            "teacherId",
+            "text"
+        );
+
+        const submit = siyaButton(
+            "REGISTER STUDENT",
+            () => form.requestSubmit()
+        );
+
+        submit.type = "submit";
+
+        form.append(
+            name.wrap,
+            phone.wrap,
+            course.wrap,
+            centre.wrap,
+            teacher.wrap,
+            submit
+        );
+
+        form.addEventListener("submit", async event => {
+            event.preventDefault();
+
+            try {
+                siyaRequireLogin();
+
+                const data = {
+                    name: name.input.value.trim(),
+                    phone: phone.input.value.trim(),
+                    department: course.input.value,
+                    centre: centre.input.value.trim(),
+                    teacherId: teacher.input.value.trim(),
+                    status: "active",
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    createdBy: siyaCurrentUser.uid
+                };
+
+                if (siyaCurrentProfile.role === "md" &&
+                    data.department !== siyaCurrentProfile.department) {
+                    throw new Error("You can only register students in your department.");
+                }
+
+                if (data.teacherId) {
+                    const teacherDoc = await siyaDB
+                        .collection("users")
+                        .doc(data.teacherId)
+                        .get();
+
+                    if (!teacherDoc.exists ||
+                        teacherDoc.data().role !== "teacher" ||
+                        teacherDoc.data().active !== true ||
+                        teacherDoc.data().department !== data.department) {
+                        throw new Error("Select a valid active teacher from the same department.");
+                    }
+                }
+
+                await siyaDB.collection("students").add(data);
+
+                form.reset();
+
+                siyaFormMessage(
+                    form,
+                    "Student registered successfully."
+                );
+
+                siyaLoadStudentList();
+
+            } catch(error) {
+                siyaFormMessage(form, error.message, false);
+            }
+        });
+
+        elements.push(form);
+    }
+
+    const list = siyaEl("div");
+    list.id = "siyaStudentList";
+    list.style.marginTop = "25px";
+
+    elements.push(list);
+
+    siyaShowPanel(
+        "Student Management",
+        "Register students and view authorised student records.",
+        elements
+    );
+
+    siyaLoadStudentList();
+}
+
+async function siyaLoadStudentList() {
+    const list = document.getElementById("siyaStudentList");
+
+    if (!list) return;
+
+    list.replaceChildren(siyaEl("h3", "Registered Students"));
+
+    try {
+        const students = await siyaLoadStudents();
+
+        if (!students.length) {
+            list.appendChild(
+                siyaEl("p", "No student records found.")
+            );
+            return;
+        }
+
+        students.forEach(student => {
+            const card = siyaEl("div");
+            card.style.padding = "15px";
+            card.style.border = "1px solid #e5eaf1";
+            card.style.borderRadius = "8px";
+            card.style.marginTop = "10px";
+
+            card.append(
+                siyaEl("strong", student.name || "Student"),
+                siyaEl("p", "Mobile: " + (student.phone || "-")),
+                siyaEl("p", "Department: " + (student.department || "-")),
+                siyaEl("p", "Centre: " + (student.centre || "-")),
+                siyaEl("p", "Status: " + (student.status || "-"))
+            );
+
+            list.appendChild(card);
+        });
+
+    } catch(error) {
+        siyaFormMessage(list, error.message, false);
+    }
+}
+
+// =====================================================
+// 4. FEE MANAGEMENT
+// =====================================================
+
+function siyaFeeView() {
+    siyaRequireLogin();
+
+    if (!siyaCanManageDepartment()) {
+        throw new Error("Fee management access denied.");
+    }
+
+    const form = document.createElement("form");
+
+    const student = siyaInput(
+        "Student ID",
+        "studentId",
+        "text",
+        true
+    );
+
+    const total = siyaInput(
+        "Total Fees",
+        "total",
+        "number",
+        true
+    );
+
+    const paid = siyaInput(
+        "Amount Received",
+        "paid",
+        "number",
+        true
+    );
+
+    const mode = siyaSelect(
+        "Payment Mode",
+        "mode",
+        [
+            {value:"cash",label:"Cash"},
+            {value:"upi",label:"UPI"},
+            {value:"bank",label:"Bank Transfer"},
+            {value:"other",label:"Other"}
+        ]
+    );
+
+    const submit = siyaButton(
+        "SAVE FEE RECORD",
+        () => form.requestSubmit()
+    );
+
+    submit.type = "submit";
+
+    form.append(
+        student.wrap,
+        total.wrap,
+        paid.wrap,
+        mode.wrap,
+        submit
+    );
+
+    form.addEventListener("submit", async event => {
         event.preventDefault();
 
-        target.scrollIntoView({
-          behavior: reducedMotion ? "auto" : "smooth",
-          block: "start"
+        try {
+            siyaRequireLogin();
+
+            const totalValue = Number(total.input.value);
+            const paidValue = Number(paid.input.value);
+
+            if (
+                !Number.isFinite(totalValue) ||
+                !Number.isFinite(paidValue) ||
+                totalValue < 0 ||
+                paidValue <= 0 ||
+                paidValue > totalValue
+            ) {
+                throw new Error("Enter valid fee amounts.");
+            }
+
+            const studentDoc = await siyaDB
+                .collection("students")
+                .doc(student.input.value.trim())
+                .get();
+
+            if (!studentDoc.exists) {
+                throw new Error("Student not found. Use the student's database ID.");
+            }
+
+            const studentData = studentDoc.data();
+
+            if (siyaCurrentProfile.role === "md" &&
+                studentData.department !== siyaCurrentProfile.department) {
+                throw new Error("This student belongs to another department.");
+            }
+
+            const feeData = {
+                studentId: student.input.value.trim(),
+                studentName: studentData.name,
+                department: studentData.department,
+                total: totalValue,
+                paid: paidValue,
+                balance: totalValue - paidValue,
+                paymentMode: mode.input.value,
+                date: siyaToday(),
+                createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                createdBy: siyaCurrentUser.uid
+            };
+
+            await siyaDB.collection("fees").add(feeData);
+
+            await siyaDB.collection("students")
+                .doc(student.input.value.trim())
+                .update({
+                    totalFees: totalValue,
+                    paidFees: firebase.firestore.FieldValue.increment(paidValue),
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+            form.reset();
+
+            siyaFormMessage(
+                form,
+                "Payment record saved. Balance: " +
+                siyaMoney(totalValue - paidValue)
+            );
+
+            siyaLoadFeeList();
+
+        } catch(error) {
+            siyaFormMessage(form, error.message, false);
+        }
+    });
+
+    const list = siyaEl("div");
+    list.id = "siyaFeeList";
+    list.style.marginTop = "25px";
+
+    siyaShowPanel(
+        "Fee Management",
+        "Record student fee payments and outstanding balances.",
+        [form, list]
+    );
+
+    siyaLoadFeeList();
+}
+
+async function siyaLoadFeeList() {
+    const list = document.getElementById("siyaFeeList");
+
+    if (!list) return;
+
+    list.replaceChildren(siyaEl("h3", "Recent Payments"));
+
+    try {
+        let query = siyaDB.collection("fees");
+
+        if (siyaCurrentProfile.role === "md") {
+            query = query.where(
+                "department",
+                "==",
+                siyaCurrentProfile.department
+            );
+        }
+
+        if (siyaCurrentProfile.role === "teacher") {
+            query = query.where(
+                "createdBy",
+                "==",
+                siyaCurrentUser.uid
+            );
+        }
+
+        const snapshot = await query
+            .orderBy("createdAt", "desc")
+            .limit(100)
+            .get();
+
+        if (snapshot.empty) {
+            list.appendChild(siyaEl("p", "No payment records found."));
+            return;
+        }
+
+        snapshot.forEach(doc => {
+            const fee = doc.data();
+
+            const card = siyaEl("div");
+            card.style.padding = "13px";
+            card.style.border = "1px solid #e5eaf1";
+            card.style.borderRadius = "8px";
+            card.style.marginTop = "10px";
+
+            card.append(
+                siyaEl("strong", fee.studentName || "Student"),
+                siyaEl("p", "Total: " + siyaMoney(fee.total)),
+                siyaEl("p", "Paid: " + siyaMoney(fee.paid)),
+                siyaEl("p", "Balance: " + siyaMoney(fee.balance))
+            );
+
+            list.appendChild(card);
         });
 
-        history.replaceState(null, "", targetId);
-      }
-    });
-  });
-
-  console.log("SIYA SKILL ACADEMY: Website features initialized.");
-});
-</script>
-
-<!-- SIYA SKILL ACADEMY ADMISSION POPUP -->
-<div id="siya-popup-overlay" class="siya-popup-overlay" aria-hidden="true">
-
-  <div class="siya-popup"
-       role="dialog"
-       aria-modal="true"
-       aria-labelledby="siya-popup-title">
-
-    <button type="button"
-            id="siya-popup-close"
-            class="siya-popup-close"
-            aria-label="Close popup">&times;</button>
-
-    <div class="siya-popup-logo">
-      <img src="./siya_skill_academy_logo.jpeg"
-           alt="SIYA Skill Academy Logo">
-    </div>
-
-    <span class="siya-popup-badge">ADMISSIONS OPEN</span>
-
-    <h2 id="siya-popup-title">Start Your Learning Journey!</h2>
-
-    <p class="siya-popup-subtitle">
-      <strong>SIYA Skill Academy</strong><br>
-      By Gejwaal Group
-    </p>
-
-    <p class="siya-popup-tagline">Seekho, Sikhao, Kamaao</p>
-
-    <label for="siya-popup-course" class="siya-popup-label">
-      Select Your Course
-    </label>
-
-    <select id="siya-popup-course" class="siya-popup-select">
-      <option value="">Choose a course</option>
-      <option value="Dance Classes">Dance Classes</option>
-      <option value="Tailoring Classes">Tailoring Classes</option>
-      <option value="Beauty Parlour / Beauty Courses">Beauty Parlour / Beauty Courses</option>
-      <option value="Tuition Classes">Tuition Classes</option>
-      <option value="Other Courses">Other Courses</option>
-    </select>
-
-    <p class="siya-popup-message">
-      Learn new skills, build confidence and create a brighter future.
-      Enquire today about courses and upcoming batches.
-    </p>
-
-    <button type="button"
-            id="siya-popup-whatsapp"
-            class="siya-popup-whatsapp">
-      Enquire on WhatsApp
-    </button>
-
-    <button type="button"
-            id="siya-popup-later"
-            class="siya-popup-later">
-      Maybe Later
-    </button>
-
-    <div class="siya-popup-footer">
-      SIYA Skill Academy · Gejwaal Group
-    </div>
-  </div>
-</div>
-<!-- SIYA VIDEO POPUP HTML -->
-<div class="video-modal" id="videoModal" aria-hidden="true">
-
-    <div class="video-modal-content">
-
-        <button type="button"
-                class="video-close"
-                id="closeVideoPopup">&times;</button>
-
-        <div class="video-container">
-            <iframe
-                id="academyVideo"
-                src=""
-                title="SIYA Skill Academy Introduction Video"
-                allow="autoplay; encrypted-media; picture-in-picture"
-                allowfullscreen>
-            </iframe>
-        </div>
-
-        <div class="video-caption">
-            <h3>Welcome to SIYA Skill Academy</h3>
-            <p>Learn • Develop Skills • Build Your Future</p>
-        </div>
-
-    </div>
-</div>
-<!-- POPUP JAVASCRIPT -->
-<script>
-(function () {
-  "use strict";
-
-  const WHATSAPP_NUMBER = "919058684036";
-  const DELAY_MS = 6000;
-  const SHOWN_KEY = "siyaPopupShown_v2";
-  const DISMISSED_KEY = "siyaPopupDismissed_v2";
-
-  function safeGet(key) {
-    try {
-      return sessionStorage.getItem(key);
-    } catch (error) {
-      return null;
+    } catch(error) {
+        siyaFormMessage(list, error.message, false);
     }
-  }
+}
 
-  function safeSet(key, value) {
-    try {
-      sessionStorage.setItem(key, value);
-    } catch (error) {
-      /* Storage unavailable: popup can still work. */
-    }
-  }
+// =====================================================
+// 5. DAILY TEACHER REPORTS + PHOTO UPLOAD
+// =====================================================
 
-  function initPopup() {
-    const overlay = document.getElementById("siya-popup-overlay");
+function siyaReportView() {
+    siyaRequireLogin();
 
-    if (!overlay || overlay.dataset.initialized === "true") return;
+    const form = document.createElement("form");
 
-    overlay.dataset.initialized = "true";
+    const topic = siyaInput(
+        "Topic / Activity",
+        "topic",
+        "text",
+        true
+    );
 
-    const closeBtn = document.getElementById("siya-popup-close");
-    const laterBtn = document.getElementById("siya-popup-later");
-    const courseSelect = document.getElementById("siya-popup-course");
-    const whatsappBtn = document.getElementById("siya-popup-whatsapp");
-    const dialog = overlay.querySelector(".siya-popup");
+    const attendance = siyaInput(
+        "Students Present",
+        "attendance",
+        "number",
+        true
+    );
 
-    let previouslyFocused = null;
+    const progress = siyaTextarea(
+        "Daily Progress / Work Completed",
+        "progress",
+        true
+    );
 
-    function showPopup() {
-      if (safeGet(DISMISSED_KEY) || safeGet(SHOWN_KEY)) return;
+    const photo = siyaInput(
+        "Upload Activity Photo",
+        "photo",
+        "file"
+    );
 
-      previouslyFocused = document.activeElement;
+    photo.input.accept = "image/jpeg,image/png,image/webp";
 
-      overlay.classList.add("siya-popup-active");
-      overlay.setAttribute("aria-hidden", "false");
+    const submit = siyaButton(
+        "SUBMIT DAILY REPORT",
+        () => form.requestSubmit()
+    );
 
-      safeSet(SHOWN_KEY, "true");
+    submit.type = "submit";
 
-      if (courseSelect) {
-        courseSelect.focus();
-      }
-    }
+    form.append(
+        topic.wrap,
+        attendance.wrap,
+        progress.wrap,
+        photo.wrap,
+        submit
+    );
 
-    function closePopup(reason) {
-      if (!overlay.classList.contains("siya-popup-active")) return;
+    form.addEventListener("submit", async event => {
+        event.preventDefault();
 
-      overlay.classList.remove("siya-popup-active");
-      overlay.setAttribute("aria-hidden", "true");
+        submit.disabled = true;
+        submit.textContent = "UPLOADING...";
 
-      safeSet(DISMISSED_KEY, "true");
+        try {
+            siyaRequireLogin();
 
-      if (previouslyFocused &&
-          typeof previouslyFocused.focus === "function") {
-        previouslyFocused.focus();
-      }
+            const attendanceValue = Number(attendance.input.value);
 
-      overlay.dispatchEvent(
-        new CustomEvent("siya_popup_closed", {
-          detail: { reason: reason }
-        })
-      );
-    }
+            if (
+                !Number.isInteger(attendanceValue) ||
+                attendanceValue < 0
+            ) {
+                throw new Error("Enter valid attendance.");
+            }
 
-    if (closeBtn) {
-      closeBtn.addEventListener("click", function () {
-        closePopup("close_button");
-      });
-    }
+            let photoURL = "";
 
-    if (laterBtn) {
-      laterBtn.addEventListener("click", function () {
-        closePopup("maybe_later");
-      });
-    }
+            const file = photo.input.files[0];
 
-    /* CLOSE WHEN CLICKING OUTSIDE THE POPUP */
-    overlay.addEventListener("click", function (event) {
-      if (event.target === overlay) {
-        closePopup("outside_click");
-      }
+            if (file) {
+                if (!file.type.startsWith("image/")) {
+                    throw new Error("Only image files are allowed.");
+                }
+
+                if (file.size > 5 * 1024 * 1024) {
+                    throw new Error("Image must be smaller than 5 MB.");
+                }
+
+                const path =
+                    "reports/" +
+                    siyaCurrentUser.uid + "/" +
+                    Date.now() + "_" +
+                    file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+
+                const upload = await siyaStorage
+                    .ref(path)
+                    .put(file);
+
+                photoURL = await upload.ref.getDownloadURL();
+            }
+
+            const reportData = {
+                teacherId: siyaCurrentUser.uid,
+                teacherName: siyaCurrentProfile.displayName || siyaCurrentUser.email,
+                department: siyaCurrentProfile.department || "",
+                topic: topic.input.value.trim(),
+                attendance: attendanceValue,
+                progress: progress.input.value.trim(),
+                photoURL: photoURL,
+                reportDate: siyaToday(),
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            };
+
+            await siyaDB.collection("reports").add(reportData);
+
+            await siyaCreateNotification(
+                "Daily report submitted",
+                "A new daily teacher report has been submitted.",
+                "owner"
+            );
+
+            form.reset();
+
+            siyaFormMessage(
+                form,
+                "Daily report submitted successfully."
+            );
+
+            siyaLoadReportList();
+
+        } catch(error) {
+            siyaFormMessage(form, error.message, false);
+        } finally {
+            submit.disabled = false;
+            submit.textContent = "SUBMIT DAILY REPORT";
+        }
     });
 
-    /* ESCAPE KEY AND KEYBOARD FOCUS */
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
-        closePopup("escape_key");
-      }
+    const list = siyaEl("div");
+    list.id = "siyaReportList";
+    list.style.marginTop = "25px";
 
-      if (
-        event.key === "Tab" &&
-        overlay.classList.contains("siya-popup-active") &&
-        dialog
-      ) {
-        const focusables = dialog.querySelectorAll(
-          'button, select, a[href], input, textarea, [tabindex]:not([tabindex="-1"])'
+    siyaShowPanel(
+        "Daily Reports",
+        "Submit and review teacher activity reports.",
+        [form, list]
+    );
+
+    siyaLoadReportList();
+}
+
+async function siyaLoadReportList() {
+    const list = document.getElementById("siyaReportList");
+
+    if (!list) return;
+
+    list.replaceChildren(siyaEl("h3", "Recent Daily Reports"));
+
+    try {
+        let query = siyaDB.collection("reports");
+
+        if (siyaCurrentProfile.role === "md") {
+            query = query.where(
+                "department",
+                "==",
+                siyaCurrentProfile.department
+            );
+        }
+
+        if (siyaCurrentProfile.role === "teacher") {
+            query = query.where(
+                "teacherId",
+                "==",
+                siyaCurrentUser.uid
+            );
+        }
+
+        const snapshot = await query
+            .orderBy("createdAt", "desc")
+            .limit(50)
+            .get();
+
+        if (snapshot.empty) {
+            list.appendChild(siyaEl("p", "No reports submitted yet."));
+            return;
+        }
+
+        snapshot.forEach(doc => {
+            const report = doc.data();
+
+            const card = siyaEl("div");
+            card.style.padding = "15px";
+            card.style.border = "1px solid #e5eaf1";
+            card.style.borderRadius = "8px";
+            card.style.marginTop = "12px";
+
+            card.append(
+                siyaEl("strong", report.topic || "Daily Report"),
+                siyaEl("p", "Teacher: " + (report.teacherName || "-")),
+                siyaEl("p", "Date: " + (report.reportDate || "-")),
+                siyaEl("p", "Attendance: " + (report.attendance || 0)),
+                siyaEl("p", "Progress: " + (report.progress || "-"))
+            );
+
+            if (report.photoURL) {
+                const image = document.createElement("img");
+                image.src = report.photoURL;
+                image.alt = "Daily report photo";
+                image.loading = "lazy";
+                image.style.maxWidth = "220px";
+                image.style.maxHeight = "160px";
+                image.style.objectFit = "cover";
+                image.style.borderRadius = "8px";
+                image.style.marginTop = "12px";
+                card.appendChild(image);
+            }
+
+            list.appendChild(card);
+        });
+
+    } catch(error) {
+        siyaFormMessage(list, error.message, false);
+    }
+}
+
+// =====================================================
+// 6. BOOKING MANAGEMENT
+// =====================================================
+
+function siyaBookingView() {
+    siyaRequireLogin();
+
+    if (!siyaCanManageDepartment()) {
+        throw new Error("Booking management access denied.");
+    }
+
+    const list = siyaEl("div");
+    list.id = "siyaBookingList";
+
+    siyaShowPanel(
+        "Booking Management",
+        "Review enquiries and approve or reject booking requests.",
+        [list]
+    );
+
+    siyaLoadBookings();
+}
+
+async function siyaLoadBookings() {
+    const list = document.getElementById("siyaBookingList");
+
+    if (!list) return;
+
+    list.replaceChildren();
+
+    try {
+        let query = siyaDB.collection("bookings");
+
+        if (siyaCurrentProfile.role === "md") {
+            query = query.where(
+                "department",
+                "==",
+                siyaCurrentProfile.department
+            );
+        }
+
+        const snapshot = await query
+            .orderBy("createdAt", "desc")
+            .limit(100)
+            .get();
+
+        if (snapshot.empty) {
+            list.appendChild(siyaEl("p", "No booking requests found."));
+            return;
+        }
+
+        snapshot.forEach(doc => {
+            const booking = doc.data();
+
+            const card = siyaEl("div");
+            card.style.padding = "16px";
+            card.style.border = "1px solid #e5eaf1";
+            card.style.borderRadius = "9px";
+            card.style.marginTop = "12px";
+
+            card.append(
+                siyaEl("strong", booking.name || "New Enquiry"),
+                siyaEl("p", "Phone: " + (booking.phone || "-")),
+                siyaEl("p", "Service: " + (booking.type || "-")),
+                siyaEl("p", "Course: " + (booking.course || "-")),
+                siyaEl("p", "Date: " + (booking.date || "-")),
+                siyaEl("p", "Status: " + (booking.status || "pending"))
+            );
+
+            const approve = siyaButton(
+                "APPROVE",
+                () => siyaUpdateBooking(doc.id, "approved"),
+                "btn btn-green"
+            );
+
+            const reject = siyaButton(
+                "REJECT",
+                () => siyaUpdateBooking(doc.id, "rejected"),
+                "btn btn-navy"
+            );
+
+            approve.style.marginRight = "8px";
+
+            card.append(approve, reject);
+
+            list.appendChild(card);
+        });
+
+    } catch(error) {
+        siyaFormMessage(list, error.message, false);
+    }
+}
+
+async function siyaUpdateBooking(id, status) {
+    try {
+        siyaRequireLogin();
+
+        if (!siyaCanManageDepartment()) {
+            throw new Error("Permission denied.");
+        }
+
+        const ref = siyaDB.collection("bookings").doc(id);
+
+        const doc = await ref.get();
+
+        if (!doc.exists) {
+            throw new Error("Booking not found.");
+        }
+
+        if (
+            siyaCurrentProfile.role === "md" &&
+            doc.data().department !== siyaCurrentProfile.department
+        ) {
+            throw new Error("You cannot manage this department's booking.");
+        }
+
+        await ref.update({
+            status: status,
+            reviewedBy: siyaCurrentUser.uid,
+            reviewedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        await siyaCreateNotification(
+            "Booking " + status,
+            "Your booking request has been " + status + ".",
+            "owner"
         );
 
-        if (!focusables.length) return;
+        siyaLoadBookings();
 
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
+    } catch(error) {
+        alert(error.message);
+    }
+}
 
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
-      }
-    });
+// =====================================================
+// 7. PUBLIC ENQUIRY FORM - FIRESTORE CONNECTION
+// =====================================================
 
-    /* POPUP WHATSAPP ENQUIRY */
-    if (whatsappBtn) {
-      whatsappBtn.addEventListener("click", function () {
-        const selectedCourse = courseSelect
-          ? courseSelect.value.trim()
-          : "";
+const publicBookingForm = document.getElementById(
+    "publicBookingForm"
+);
 
-        if (!selectedCourse) {
-          alert("Please select a course first.");
+if (publicBookingForm) {
 
-          if (courseSelect) {
-            courseSelect.focus();
-          }
+    publicBookingForm.addEventListener("submit", async function(event) {
 
-          return;
-        }
+        event.preventDefault();
 
-        const message =
-          "Hello SIYA Skill Academy!\n\n" +
-          "I am interested in admission/enquiry.\n" +
-          "Course: " + selectedCourse + "\n\n" +
-          "Please share course details, fees and upcoming batch information.\n\n" +
-          "Thank you.";
+        const form = event.currentTarget;
 
-        const url =
-          "https://wa.me/" +
-          WHATSAPP_NUMBER +
-          "?text=" +
-          encodeURIComponent(message);
-
-        const newWindow = window.open(
-          url,
-          "_blank",
-          "noopener,noreferrer"
+        const message = document.getElementById(
+            "bookingMessage"
         );
 
-        if (!newWindow) {
-          window.location.href = url;
+        const submit = form.querySelector(
+            'button[type="submit"]'
+        );
+
+        submit.disabled = true;
+        submit.textContent = "SUBMITTING...";
+
+        try {
+            const formData = new FormData(form);
+
+            const service = String(formData.get("type") || "");
+
+            const departmentMap = {
+                "Bridal Makeup + Mehndi Booking": "bridal",
+                "Dance Booking": "dance",
+                "Silai / Tailoring Booking": "tailoring",
+                "Teacher Booking": "school",
+                "Course Admission": String(formData.get("course") || "").toLowerCase().includes("dance") ? "dance" :
+                    String(formData.get("course") || "").toLowerCase().includes("tailor") ? "tailoring" :
+                    String(formData.get("course") || "").toLowerCase().includes("bridal") ? "bridal" : "school",
+                "School Centre Registration": "school",
+                "Gaon Centre Registration": "school"
+            };
+
+            const bookingData = {
+                name: String(formData.get("name") || "").trim(),
+                phone: String(formData.get("phone") || "").trim(),
+                type: service,
+                course: String(formData.get("course") || ""),
+                date: String(formData.get("date") || ""),
+                location: String(formData.get("location") || "").trim(),
+                details: String(formData.get("details") || "").trim(),
+                department: departmentMap[service] || "school",
+                status: "pending",
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            };
+
+            if (!bookingData.name || !/^[0-9+\-\s]{8,16}$/.test(bookingData.phone)) {
+                throw new Error("Enter a valid name and mobile number.");
+            }
+
+            await siyaDB.collection("bookings").add(bookingData);
+
+            message.textContent =
+                "Your enquiry has been submitted successfully. Our academy team will contact you.";
+
+            message.style.color = "#15803d";
+
+            form.reset();
+
+        } catch(error) {
+            message.textContent = error.message;
+            message.style.color = "#dc2626";
+        } finally {
+            submit.disabled = false;
+            submit.textContent = "Submit Enquiry →";
         }
 
-        closePopup("whatsapp_click");
-      });
-    }
-
-    /* SHOW POPUP AFTER 6 SECONDS */
-    if (!safeGet(DISMISSED_KEY) && !safeGet(SHOWN_KEY)) {
-      window.setTimeout(showPopup, DELAY_MS);
-    }
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initPopup, {
-      once: true
     });
-  } else {
-    initPopup();
-  }
+
+}
+
+// =====================================================
+// 8. CENTRE MANAGEMENT
+// =====================================================
+
+function siyaCentreView() {
+    siyaRequireLogin();
+
+    if (!siyaCanManageDepartment()) {
+        throw new Error("Centre management access denied.");
+    }
+
+    const form = document.createElement("form");
+
+    const name = siyaInput(
+        "Centre Name",
+        "name",
+        "text",
+        true
+    );
+
+    const type = siyaSelect(
+        "Centre Type",
+        "type",
+        [
+            {value:"school",label:"School Centre"},
+            {value:"gaon",label:"Gaon Centre"}
+        ]
+    );
+
+    const location = siyaInput(
+        "Location",
+        "location",
+        "text",
+        true
+    );
+
+    const teacher = siyaInput(
+        "Assigned Teacher UID",
+        "teacherId",
+        "text"
+    );
+
+    const submit = siyaButton(
+        "ADD CENTRE",
+        () => form.requestSubmit()
+    );
+
+    submit.type = "submit";
+
+    form.append(
+        name.wrap,
+        type.wrap,
+        location.wrap,
+        teacher.wrap,
+        submit
+    );
+
+    form.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        try {
+            siyaRequireLogin();
+
+            const data = {
+                name: name.input.value.trim(),
+                type: type.input.value,
+                location: location.input.value.trim(),
+                teacherId: teacher.input.value.trim(),
+                department: "school",
+                status: "active",
+                createdBy: siyaCurrentUser.uid,
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            };
+
+            if (data.teacherId) {
+                const teacherDoc = await siyaDB
+                    .collection("users")
+                    .doc(data.teacherId)
+                    .get();
+
+                if (!teacherDoc.exists ||
+                    teacherDoc.data().role !== "teacher" ||
+                    teacherDoc.data().active !== true) {
+                    throw new Error("Assigned teacher is not valid.");
+                }
+            }
+
+            await siyaDB.collection("centres").add(data);
+
+            form.reset();
+
+            siyaFormMessage(form, "Centre added successfully.");
+
+            siyaLoadCentreList();
+
+        } catch(error) {
+            siyaFormMessage(form, error.message, false);
+        }
+    });
+
+    const list = siyaEl("div");
+    list.id = "siyaCentreList";
+    list.style.marginTop = "20px";
+
+    siyaShowPanel(
+        "School + Gaon Centre Management",
+        "Add and view authorised learning centres.",
+        [form, list]
+    );
+
+    siyaLoadCentreList();
+}
+
+async function siyaLoadCentreList() {
+    const list = document.getElementById("siyaCentreList");
+
+    if (!list) return;
+
+    list.replaceChildren(siyaEl("h3", "Registered Centres"));
+
+    try {
+        let query = siyaDB.collection("centres");
+
+        if (siyaCurrentProfile.role === "md") {
+            query = query.where("department", "==", "school");
+        }
+
+        const snapshot = await query.limit(100).get();
+
+        if (snapshot.empty) {
+            list.appendChild(siyaEl("p", "No centres registered."));
+            return;
+        }
+
+        snapshot.forEach(doc => {
+            const centre = doc.data();
+
+            const card = siyaEl("div");
+            card.style.padding = "14px";
+            card.style.border = "1px solid #e5eaf1";
+            card.style.marginTop = "10px";
+            card.style.borderRadius = "8px";
+
+            card.append(
+                siyaEl("strong", centre.name || "Centre"),
+                siyaEl("p", "Type: " + (centre.type || "-")),
+                siyaEl("p", "Location: " + (centre.location || "-")),
+                siyaEl("p", "Status: " + (centre.status || "-"))
+            );
+
+            list.appendChild(card);
+        });
+
+    } catch(error) {
+        siyaFormMessage(list, error.message, false);
+    }
+}
+
+// =====================================================
+// 9. TEACHER MANAGEMENT
+// =====================================================
+
+async function siyaTeacherView() {
+    siyaRequireLogin();
+
+    if (!siyaCanManageDepartment()) {
+        throw new Error("Teacher management access denied.");
+    }
+
+    const list = siyaEl("div");
+    list.id = "siyaTeacherList";
+
+    siyaShowPanel(
+        "Teacher Management",
+        "View registered teachers and their assigned departments.",
+        [list]
+    );
+
+    try {
+        let query = siyaDB.collection("users")
+            .where("role", "==", "teacher");
+
+        if (siyaCurrentProfile.role === "md") {
+            query = query.where(
+                "department",
+                "==",
+                siyaCurrentProfile.department
+            );
+        }
+
+        const snapshot = await query.limit(100).get();
+
+        if (snapshot.empty) {
+            list.appendChild(siyaEl("p", "No teachers registered."));
+            return;
+        }
+
+        snapshot.forEach(doc => {
+            const teacher = doc.data();
+
+            const card = siyaEl("div");
+            card.style.padding = "15px";
+            card.style.border = "1px solid #e5eaf1";
+            card.style.borderRadius = "8px";
+            card.style.marginTop = "12px";
+
+            card.append(
+                siyaEl("strong", teacher.displayName || "Teacher"),
+                siyaEl("p", "Email: " + (teacher.email || "-")),
+                siyaEl("p", "Department: " + (teacher.department || "-")),
+                siyaEl("p", "Status: " + (teacher.active ? "Active" : "Inactive"))
+            );
+
+            list.appendChild(card);
+        });
+
+    } catch(error) {
+        siyaFormMessage(list, error.message, false);
+    }
+}
+
+// =====================================================
+// 10. USER ACCOUNTS - OWNER VIEW
+// =====================================================
+
+async function siyaAccountView() {
+    siyaRequireLogin();
+
+    if (!siyaCanManageAll()) {
+        throw new Error("Only the Owner can manage user accounts.");
+    }
+
+    const list = siyaEl("div");
+    list.id = "siyaAccountList";
+
+    siyaShowPanel(
+        "User Account Management",
+        "View academy accounts. Create Authentication accounts through Firebase Console or a secured server-side Cloud Function.",
+        [list]
+    );
+
+    try {
+        const snapshot = await siyaDB
+            .collection("users")
+            .limit(100)
+            .get();
+
+        if (snapshot.empty) {
+            list.appendChild(siyaEl("p", "No user profiles found."));
+            return;
+        }
+
+        snapshot.forEach(doc => {
+            const user = doc.data();
+
+            const card = siyaEl("div");
+            card.style.padding = "14px";
+            card.style.border = "1px solid #e5eaf1";
+            card.style.borderRadius = "8px";
+            card.style.marginTop = "10px";
+
+            card.append(
+                siyaEl("strong", user.displayName || "Academy User"),
+                siyaEl("p", "Email: " + (user.email || "-")),
+                siyaEl("p", "Role: " + (user.role || "-")),
+                siyaEl("p", "Department: " + (user.department || "-")),
+                siyaEl("p", "Status: " + (user.active ? "Active" : "Inactive"))
+            );
+
+            list.appendChild(card);
+        });
+
+    } catch(error) {
+        siyaFormMessage(list, error.message, false);
+    }
+}
+
+// =====================================================
+// 11. NOTIFICATION SYSTEM
+// =====================================================
+
+async function siyaCreateNotification(
+    title,
+    message,
+    recipientRole
+) {
+    siyaRequireLogin();
+
+    await siyaDB.collection("notifications").add({
+
+        title: title,
+
+        message: message,
+
+        recipientRole: recipientRole,
+
+        department: siyaCurrentProfile.department || "all",
+
+        read: false,
+
+        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+
+        createdBy: siyaCurrentUser.uid
+
+    });
+}
+
+async function siyaNotificationView() {
+    siyaRequireLogin();
+
+    const list = siyaEl("div");
+    list.id = "siyaNotificationList";
+
+    siyaShowPanel(
+        "Academy Notifications",
+        "View notifications available to your account.",
+        [list]
+    );
+
+    try {
+        let query = siyaDB.collection("notifications");
+
+        if (siyaCurrentProfile.role === "md") {
+            query = query.where(
+                "department",
+                "==",
+                siyaCurrentProfile.department
+            );
+        } else if (siyaCurrentProfile.role === "teacher") {
+            query = query.where(
+                "recipientRole",
+                "==",
+                "teacher"
+            );
+        } else {
+            query = query.where(
+                "recipientRole",
+                "==",
+                "owner"
+            );
+        }
+
+        const snapshot = await query
+            .orderBy("createdAt", "desc")
+            .limit(50)
+            .get();
+
+        if (snapshot.empty) {
+            list.appendChild(siyaEl("p", "No notifications."));
+            return;
+        }
+
+        snapshot.forEach(doc => {
+            const item = doc.data();
+
+            const card = siyaEl("div");
+            card.style.padding = "15px";
+            card.style.border = "1px solid #e5eaf1";
+            card.style.borderRadius = "8px";
+            card.style.marginTop = "10px";
+
+            card.append(
+                siyaEl("strong", item.title || "Notification"),
+                siyaEl("p", item.message || ""),
+                siyaEl("small", item.read ? "Read" : "Unread")
+            );
+
+            list.appendChild(card);
+        });
+
+    } catch(error) {
+        siyaFormMessage(list, error.message, false);
+    }
+}
+
+// =====================================================
+// 12. WEEKLY CENTRE RANKING
+// =====================================================
+
+async function siyaRankingView() {
+    siyaRequireLogin();
+
+    if (!siyaCanManageDepartment()) {
+        throw new Error("Ranking access denied.");
+    }
+
+    const list = siyaEl("div");
+    list.id = "siyaRankingList";
+
+    siyaShowPanel(
+        "Weekly Best Centre Ranking",
+        "Ranking is calculated using recorded student and report activity for the last seven days.",
+        [list]
+    );
+
+    try {
+        const since = new Date();
+
+        since.setDate(since.getDate() - 7);
+
+        const students = await siyaDB
+            .collection("students")
+            .where("createdAt", ">=", since)
+            .get();
+
+        const ranking = {};
+
+        students.forEach(doc => {
+            const data = doc.data();
+
+            if (data.department !== "school") return;
+
+            const centre = data.centre || "Unassigned";
+
+            ranking[centre] = (ranking[centre] || 0) + 1;
+        });
+
+        const sorted = Object.entries(ranking)
+            .sort((a,b) => b[1] - a[1]);
+
+        if (!sorted.length) {
+            list.appendChild(
+                siyaEl("p", "No weekly centre activity available yet.")
+            );
+            return;
+        }
+
+        sorted.forEach((item, index) => {
+            const card = siyaEl(
+                "div",
+                (index + 1) + ". " + item[0] +
+                " — " + item[1] + " new students"
+            );
+
+            card.style.padding = "15px";
+            card.style.border = "1px solid #e5eaf1";
+            card.style.borderRadius = "8px";
+            card.style.marginTop = "10px";
+
+            list.appendChild(card);
+        });
+
+    } catch(error) {
+        siyaFormMessage(list, error.message, false);
+    }
+}
+
+// =====================================================
+// 13. CONNECT DASHBOARD MENU
+// =====================================================
+
+const siyaOriginalOpenDashboardView =
+    siyaOpenDashboardView;
+
+siyaOpenDashboardView = function(view) {
+
+    siyaOriginalOpenDashboardView(view);
+
+    try {
+
+        switch(view) {
+
+            case "students":
+                siyaStudentView();
+                break;
+
+            case "fees":
+                siyaFeeView();
+                break;
+
+            case "reports":
+                siyaReportView();
+                break;
+
+            case "bookings":
+                siyaBookingView();
+                break;
+
+            case "centres":
+                siyaCentreView();
+                break;
+
+            case "teachers":
+                siyaTeacherView();
+                break;
+
+            case "accounts":
+                siyaAccountView();
+                break;
+
+            case "notifications":
+                siyaNotificationView();
+                break;
+
+            case "ranking":
+                siyaRankingView();
+                break;
+
+            case "overview":
+                siyaDashboardOverview();
+                break;
+
+        }
+
+    } catch(error) {
+
+        const content = document.getElementById("dashboardContent");
+
+        content.replaceChildren();
+
+        siyaFormMessage(content, error.message, false);
+
+    }
+
+};
+
+// =====================================================
+// 14. DASHBOARD OVERVIEW
+// =====================================================
+
+async function siyaDashboardOverview() {
+    siyaRequireLogin();
+
+    const content = document.getElementById("dashboardContent");
+
+    content.replaceChildren();
+
+    content.appendChild(
+        siyaEl("h3", "Live Academy Overview")
+    );
+
+    const loading = siyaEl("p", "Loading academy records...");
+
+    content.appendChild(loading);
+
+    try {
+        let studentsQuery = siyaDB.collection("students");
+
+        let bookingsQuery = siyaDB.collection("bookings");
+
+        let reportsQuery = siyaDB.collection("reports");
+
+        if (siyaCurrentProfile.role === "md") {
+            studentsQuery = studentsQuery.where(
+                "department",
+                "==",
+                siyaCurrentProfile.department
+            );
+
+            bookingsQuery = bookingsQuery.where(
+                "department",
+                "==",
+                siyaCurrentProfile.department
+            );
+
+            reportsQuery = reportsQuery.where(
+                "department",
+                "==",
+                siyaCurrentProfile.department
+            );
+        }
+
+        if (siyaCurrentProfile.role === "teacher") {
+            studentsQuery = studentsQuery.where(
+                "teacherId",
+                "==",
+                siyaCurrentUser.uid
+            );
+
+            reportsQuery = reportsQuery.where(
+                "teacherId",
+                "==",
+                siyaCurrentUser.uid
+            );
+        }
+
+        const [studentSnap, bookingSnap, reportSnap] =
+            await Promise.all([
+                studentsQuery.get(),
+                bookingsQuery.get(),
+                reportsQuery.get()
+            ]);
+
+        const cards = document.createElement("div");
+
+        cards.className = "dashboard-cards";
+
+        [
+            ["Total Students", studentSnap.size],
+            ["Total Bookings", bookingSnap.size],
+            ["Daily Reports", reportSnap.size]
+        ].forEach(item => {
+
+            const card = siyaEl("div");
+
+            card.className = "dash-card";
+
+            card.append(
+                siyaEl("span", item[0]),
+                siyaEl("h3", String(item[1]))
+            );
+
+            cards.appendChild(card);
+
+        });
+
+        content.replaceChildren(
+            siyaEl("h3", "Live Academy Overview"),
+            cards,
+            siyaEl("p", "Figures represent records visible to your account.")
+        );
+
+        const notificationButton = siyaButton(
+            "VIEW NOTIFICATIONS",
+            () => siyaNotificationView()
+        );
+
+        content.appendChild(notificationButton);
+
+        if (siyaCurrentProfile.role !== "teacher") {
+
+            content.appendChild(
+                siyaButton(
+                    "WEEKLY BEST CENTRE RANKING",
+                    () => siyaRankingView()
+                )
+            );
+
+        }
+
+    } catch(error) {
+
+        content.replaceChildren();
+
+        siyaFormMessage(content, error.message, false);
+
+    }
+}
+
+// =====================================================
+// 15. UPDATE DASHBOARD MENU WITH NOTIFICATIONS
+// =====================================================
+
+(function siyaAddExtraMenu() {
+
+    const nav = document.querySelector(".dashboard-nav");
+
+    if (!nav) return;
+
+    const notificationButton = siyaButton(
+        "🔔 Notifications",
+        () => {
+            document.querySelectorAll(
+                ".dashboard-nav button"
+            ).forEach(btn => btn.classList.remove("active"));
+
+            siyaNotificationView();
+        },
+        ""
+    );
+
+    notificationButton.dataset.dashView = "notifications";
+
+    nav.appendChild(notificationButton);
+
+    const rankingButton = siyaButton(
+        "🏆 Best Centre Ranking",
+        () => {
+            siyaRankingView();
+        },
+        ""
+    );
+
+    rankingButton.dataset.dashView = "ranking";
+
+    nav.appendChild(rankingButton);
+
 })();
- 
-/* =========================================
-   SIYA SKILL ACADEMY VIDEO POPUP
-========================================= */
 
-const videoModal = document.getElementById("videoModal");
-const openVideoBtn = document.getElementById("openVideoPopup");
-const closeVideoBtn = document.getElementById("closeVideoPopup");
-const academyVideo = document.getElementById("academyVideo");
+// =====================================================
+// 16. INITIALIZE PUBLIC WEBSITE UTILITIES
+// =====================================================
 
-// Replace VIDEO_ID with your YouTube video ID
-const videoURL = "https://www.youtube.com/embed/VIDEO_ID?autoplay=1&rel=0";
+document.getElementById("currentYear").textContent =
+    new Date().getFullYear();
 
-function openAcademyVideo() {
+const backTopButton = document.getElementById("backTop");
 
-    if (!videoModal || !academyVideo) return;
+if (backTopButton) {
 
-    academyVideo.src = videoURL;
+    backTopButton.addEventListener("click", function() {
 
-    videoModal.classList.add("active");
-    videoModal.setAttribute("aria-hidden", "false");
-
-    document.body.style.overflow = "hidden";
-}
-
-function closeAcademyVideo() {
-
-    if (!videoModal || !academyVideo) return;
-
-    videoModal.classList.remove("active");
-    videoModal.setAttribute("aria-hidden", "true");
-
-    // Stop video when popup closes
-    academyVideo.src = "";
-
-    document.body.style.overflow = "";
-}
-
-if (openVideoBtn) {
-    openVideoBtn.addEventListener("click", openAcademyVideo);
-}
-
-if (closeVideoBtn) {
-    closeVideoBtn.addEventListener("click", closeAcademyVideo);
-}
-
-if (videoModal) {
-
-    videoModal.addEventListener("click", function(event) {
-
-        if (event.target === videoModal) {
-            closeAcademyVideo();
-        }
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
 
     });
+
 }
 
-document.addEventListener("keydown", function(event) {
+console.log(
+    "SIYA SKILL ACADEMY PART 3 DATABASE SYSTEM LOADED"
+);
 
-    if (event.key === "Escape" && videoModal &&
-        videoModal.classList.contains("active")) {
-
-        closeAcademyVideo();
-    }
-
-});
 </script>
+
+<!-- END OF SIYA SKILL ACADEMY PART 3 -->
 
 </body>
 </html>
